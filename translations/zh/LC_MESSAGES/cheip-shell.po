@@ -1,0 +1,4068 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: zh\nProject-Id-Version: cheip-shell\n"
+
+msgid "Version "
+msgstr "版本 "
+
+msgid "Install"
+msgstr "安装"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Store page"
+msgstr "商店页面"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Options"
+msgstr "选项"
+
+msgid "Credits"
+msgstr "致谢"
+
+msgid "Made with the help of {} on GitHub. Thank you!"
+msgstr "由 GitHub 上的 {} 协助制作，感谢！"
+
+msgid "Accounts"
+msgstr "账户"
+
+msgid "Sign in to a calendar account to see and change its events here."
+msgstr "登录日历账户后，可在这里查看和修改日程。"
+
+msgid "Read only"
+msgstr "只读"
+
+msgid "Today"
+msgstr "今天"
+
+msgctxt "Monday"
+msgid "M"
+msgstr "一"
+
+msgctxt "Tuesday"
+msgid "T"
+msgstr "二"
+
+msgctxt "Wednesday"
+msgid "W"
+msgstr "三"
+
+msgctxt "Thursday"
+msgid "T"
+msgstr "四"
+
+msgctxt "Friday"
+msgid "F"
+msgstr "五"
+
+msgctxt "Saturday"
+msgid "S"
+msgstr "六"
+
+msgctxt "Sunday"
+msgid "S"
+msgstr "日"
+
+msgid " event"
+msgstr " 个日程"
+
+msgid " events"
+msgstr " 个日程"
+
+msgid "Nothing planned. Tap + to add an event"
+msgstr "暂无安排，点 + 添加日程"
+
+msgid "Coming up"
+msgstr "即将开始"
+
+msgid "New event"
+msgstr "新建日程"
+
+msgid "Edit event"
+msgstr "编辑日程"
+
+msgid "Title"
+msgstr "标题"
+
+msgid "Time"
+msgstr "时间"
+
+msgid "Calendar"
+msgstr "日历"
+
+msgid "Reminder"
+msgstr "提醒"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "From {}"
+msgstr "来自 {}"
+
+msgid "Change repeating events on the server"
+msgstr "更改服务器上的重复日程"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Other calendars"
+msgstr "其他日历"
+
+msgid "Add a calendar by its link. Its events come again by themselves and stay read only."
+msgstr "通过链接添加日历。日程会自动更新，内容保持只读。"
+
+msgid "Link (https:// or webcal://)"
+msgstr "链接（https:// 或 webcal://）"
+
+msgid "Name (optional)"
+msgstr "名称（可选）"
+
+msgid "Google Calendar: the calendar's settings, Secret address in iCal format"
+msgstr "Google 日历：日历设置中的 iCal 格式私密地址"
+
+msgid "Import an .ics file"
+msgstr "导入 .ics 文件"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Your calendars"
+msgstr "你的日历"
+
+msgid "Add 1 event to your calendar?"
+msgstr "向你的日历添加 1 个日程？"
+
+msgid "Add {} events to your calendar?"
+msgstr "向你的日历添加 {} 个日程？"
+
+msgid "Notes"
+msgstr "笔记"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Pinned"
+msgstr "已置顶"
+
+msgid " more"
+msgstr " 项更多"
+
+msgid "Empty list"
+msgstr "空列表"
+
+msgid "No notes yet"
+msgstr "还没有笔记"
+
+msgid "Tap New to write a note or a checklist"
+msgstr "点“新建”写下笔记或清单"
+
+msgid "Checklist"
+msgstr "清单"
+
+msgid "Text"
+msgstr "文本"
+
+msgid "New"
+msgstr "新建"
+
+msgid "Note"
+msgstr "笔记"
+
+msgid "Add item"
+msgstr "添加条目"
+
+msgid "1 ticked item"
+msgstr "已勾选 1 项"
+
+msgid " ticked items"
+msgstr " 项已勾选"
+
+msgid "Starting camera…"
+msgstr "正在启动相机…"
+
+msgid "Connecting…"
+msgstr "正在连接…"
+
+msgid "LIVE"
+msgstr "直播中"
+
+msgid "Music"
+msgstr "音乐"
+
+msgid "Looking for your songs…"
+msgstr "正在查找你的歌曲…"
+
+msgid "Shuffle"
+msgstr "随机播放"
+
+msgid "Your music lives here"
+msgstr "你的音乐在这里"
+
+msgid "Put songs in the Music folder: from a computer over the cable, or download them."
+msgstr "把歌曲放进 Music 文件夹：用数据线从电脑复制，或直接下载。"
+
+msgid "Look again"
+msgstr "重新查找"
+
+msgid "Radio"
+msgstr "广播"
+
+msgid "Radio & Podcasts"
+msgstr "广播与播客"
+
+msgid "Podcasts"
+msgstr "播客"
+
+msgid "Radio stations"
+msgstr "电台"
+
+msgid "Search stations"
+msgstr "搜索电台"
+
+msgid "Search podcasts"
+msgstr "搜索播客"
+
+msgid "Search or type a URL"
+msgstr "搜索或输入网址"
+
+msgid "Browse the web"
+msgstr "浏览网页"
+
+msgid "Shortcuts"
+msgstr "快捷方式"
+
+msgid " tab"
+msgstr " 个标签页"
+
+msgid " tabs"
+msgstr " 个标签页"
+
+msgid "New tab"
+msgstr "新建标签页"
+
+msgid "Alarm"
+msgstr "闹钟"
+
+msgid "Select time"
+msgstr "选择时间"
+
+msgid "OK"
+msgstr "确定"
+
+msgid "No alarms"
+msgstr "没有闹钟"
+
+msgid "Add a city"
+msgstr "添加城市"
+
+msgid "Time zone"
+msgstr "时区"
+
+msgid "Search a city or a zone"
+msgstr "搜索城市或时区"
+
+msgid "Search cities"
+msgstr "搜索城市"
+
+msgid "No city with that name"
+msgstr "没有找到这个名称的城市"
+
+msgid "Clock"
+msgstr "时钟"
+
+msgid "Timer"
+msgstr "计时器"
+
+msgid "Stopwatch"
+msgstr "秒表"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Snooze"
+msgstr "稍后提醒"
+
+msgid "Home"
+msgstr "家"
+
+msgid "Work"
+msgstr "工作"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Mobile"
+msgstr "手机"
+
+msgid "Files"
+msgstr "文件"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Detox"
+msgstr "极简模式"
+
+msgid "A quiet tablet. One big clock, the apps you choose, calls and messages. Nothing else."
+msgstr "安静的平板。一个大时钟、你选择的应用、通话和短信，仅此而已。"
+
+msgid "A quiet phone. One big clock, the apps you choose, calls and messages. Nothing else."
+msgstr "安静的手机。一个大时钟、你选择的应用、通话和短信，仅此而已。"
+
+msgid "Apps"
+msgstr "应用"
+
+msgid " of 3"
+msgstr " / 3"
+
+msgid "Phone and Messages are always there. Add up to three more apps."
+msgstr "电话和短信始终保留，最多再添加三个应用。"
+
+msgid "Choose apps"
+msgstr "选择应用"
+
+msgid "Night clock"
+msgstr "夜间时钟"
+
+msgid "Dim and moving on black, after a minute untouched"
+msgstr "静置一分钟后，在黑底上变暗并缓慢移动"
+
+msgid "Bedside clock"
+msgstr "床头时钟"
+
+msgid "The night clock sideways, for the tablet lying on its charger"
+msgstr "横屏显示的夜间时钟，适合充电时平放的平板"
+
+msgid "The night clock sideways, for the phone lying on its charger"
+msgstr "横屏显示的夜间时钟，适合充电时平放的手机"
+
+msgid "Start Detox"
+msgstr "开启极简模式"
+
+msgid "Apps in Detox"
+msgstr "极简模式中的应用"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Keep holding to leave"
+msgstr "继续按住以退出"
+
+msgid "Tap for the night clock, hold to leave"
+msgstr "点按进入夜间时钟，长按退出"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Internal storage"
+msgstr "内部存储"
+
+msgid "Categories"
+msgstr "分类"
+
+msgid "Indexing files…"
+msgstr "正在索引文件…"
+
+msgid "Pick a category"
+msgstr "选择一个分类"
+
+msgid "Or open Internal storage to browse the folders"
+msgstr "或打开内部存储浏览文件夹"
+
+msgid " selected"
+msgstr " 项已选"
+
+msgid "Select all"
+msgstr "全选"
+
+msgid "Empty folder. Paste here, or open another one"
+msgstr "文件夹为空。可在此粘贴，或打开其他文件夹"
+
+msgid "Nothing here"
+msgstr "这里什么也没有"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Move"
+msgstr "移动"
+
+msgid "Rename"
+msgstr "重命名"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Move "
+msgstr "移动到 "
+
+msgid "Copy "
+msgstr "复制到 "
+
+msgid " item"
+msgstr " 项"
+
+msgid " items"
+msgstr " 项"
+
+msgid "Pick a folder"
+msgstr "选择文件夹"
+
+msgid "Open a folder first"
+msgstr "请先打开一个文件夹"
+
+msgid "Paste here"
+msgstr "粘贴到这里"
+
+msgid "Delete "
+msgstr "删除"
+
+msgid " items?"
+msgstr " 项？"
+
+msgid "This can't be undone"
+msgstr "此操作无法撤销"
+
+msgid "New folder"
+msgstr "新建文件夹"
+
+msgid "Add to contacts"
+msgstr "添加到联系人"
+
+msgid "No preview for this file type"
+msgstr "此文件类型不支持预览"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Updating…"
+msgstr "正在更新…"
+
+msgid "Installing…"
+msgstr "正在安装…"
+
+msgid "Try again"
+msgstr "重试"
+
+msgid "New game"
+msgstr "新游戏"
+
+msgid "2048! Keep going"
+msgstr "2048！继续加油"
+
+msgid "No moves left"
+msgstr "无处可走了"
+
+msgid "Score "
+msgstr "得分 "
+
+msgid ", your best!"
+msgstr "，新纪录！"
+
+msgid "Perfect x"
+msgstr "完美 ×"
+
+msgid "Tower"
+msgstr "叠塔"
+
+msgid "Best "
+msgstr "最高 "
+
+msgid "Tap to drop the block"
+msgstr "点按放下方块"
+
+msgid "New best!"
+msgstr "新纪录！"
+
+msgid "The tower fell"
+msgstr "塔倒了"
+
+msgid "Height "
+msgstr "高度 "
+
+msgid "  ·  Best "
+msgstr "  ·  最高 "
+
+msgid "Play again"
+msgstr "再玩一次"
+
+msgid "Cut"
+msgstr "剪切"
+
+msgid "Paste"
+msgstr "粘贴"
+
+msgid "Clipboard"
+msgstr "剪贴板"
+
+msgid "ABC"
+msgstr "ABC"
+
+msgid "space"
+msgstr "空格"
+
+msgid "(no subject)"
+msgstr "（无主题）"
+
+msgid "Mail"
+msgstr "邮件"
+
+msgid "Gmail, iCloud, Libero, Yahoo, Aruba and any mailbox with IMAP."
+msgstr "支持 Gmail、iCloud、Libero、Yahoo、Aruba 及任何 IMAP 邮箱。"
+
+msgid "Email address"
+msgstr "电子邮箱地址"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Your name (shown to who you write to)"
+msgstr "你的名字（显示给收件人）"
+
+msgid "Hide server settings"
+msgstr "隐藏服务器设置"
+
+msgid "Server settings"
+msgstr "服务器设置"
+
+msgid "Incoming (IMAP) server:993"
+msgstr "收件服务器（IMAP）:993"
+
+msgid "Outgoing (SMTP) server:465"
+msgstr "发件服务器（SMTP）:465"
+
+msgid "Sign in"
+msgstr "登录"
+
+msgid "The password stays on this tablet. Mail talks only to your mail server, and only while the app is open."
+msgstr "密码只保存在这台平板上。邮件只在应用打开时与邮箱服务器通信。"
+
+msgid "The password stays on this phone. Mail talks only to your mail server, and only while the app is open."
+msgstr "密码只保存在这部手机上。邮件只在应用打开时与邮箱服务器通信。"
+
+msgid "New mail"
+msgstr "写邮件"
+
+msgid "Send"
+msgstr "发送"
+
+msgid "To"
+msgstr "收件人"
+
+msgid "Cc"
+msgstr "抄送"
+
+msgid "Bcc (hidden copy)"
+msgstr "密送（隐藏副本）"
+
+msgid "Subject"
+msgstr "主题"
+
+msgid "Write here"
+msgstr "在这里输入正文"
+
+msgid "Search in "
+msgstr "搜索 "
+
+msgid "Loading..."
+msgstr "加载中…"
+
+msgid "Older mail"
+msgstr "更早的邮件"
+
+msgid "Search this folder"
+msgstr "搜索此文件夹"
+
+msgid "No mail found"
+msgstr "未找到邮件"
+
+msgid "Write a name, an address or some words, then Enter"
+msgstr "输入姓名、地址或关键词，然后按回车"
+
+msgid "Nothing with “"
+msgstr "没有包含“"
+
+msgid "” in "
+msgstr "”的内容 "
+
+msgid "New mail shows up here"
+msgstr "新邮件会显示在这里"
+
+msgid "Write"
+msgstr "写邮件"
+
+msgid "  to "
+msgstr " 发给 "
+
+msgid "Show as web page"
+msgstr "以网页显示"
+
+msgid "Reply"
+msgstr "回复"
+
+msgid "Forward"
+msgstr "转发"
+
+msgid "      Move to"
+msgstr "      移动到"
+
+msgid "Sign out of "
+msgstr "退出登录 "
+
+msgid "Log"
+msgstr "日志"
+
+msgid "What the tablet is doing, updated every few seconds"
+msgstr "平板当前的运行状态，每几秒更新一次"
+
+msgid "What the phone is doing, updated every few seconds"
+msgstr "手机当前的运行状态，每几秒更新一次"
+
+msgid "Cheip OS"
+msgstr "Cheip OS"
+
+msgid "Write an answer"
+msgstr "输入回复内容"
+
+msgid "Power off"
+msgstr "关机"
+
+msgid "Restart"
+msgstr "重启"
+
+msgid "Lock"
+msgstr "锁定"
+
+msgid "Screenshot"
+msgstr "截屏"
+
+msgid "Restarting"
+msgstr "正在重启"
+
+msgid "Powering off"
+msgstr "正在关机"
+
+msgid "Cheip OS "
+msgstr "Cheip OS "
+
+msgid " is ready"
+msgstr " 已就绪"
+
+msgid "Restart the tablet to finish the update. Your apps and data stay as they are."
+msgstr "重启平板以完成更新。你的应用和数据保持不变。"
+
+msgid "Restart the phone to finish the update. Your apps and data stay as they are."
+msgstr "重启手机以完成更新。你的应用和数据保持不变。"
+
+msgid "Later"
+msgstr "稍后"
+
+msgid "Restart now"
+msgstr "立即重启"
+
+msgid "Charging · "
+msgstr "充电中 · "
+
+msgid "Charging"
+msgstr "充电中"
+
+msgid "Pick a conversation"
+msgstr "选择一个会话"
+
+msgid "Messages"
+msgstr "短信"
+
+msgid "Search conversations"
+msgstr "搜索会话"
+
+msgid "Start chat"
+msgstr "发起聊天"
+
+msgid "No conversations yet"
+msgstr "还没有会话"
+
+msgid "Tap Start chat to write a message"
+msgstr "点“发起聊天”发送一条消息"
+
+msgid "Read"
+msgstr "已读"
+
+msgid "Unread"
+msgstr "未读"
+
+msgid "Search your messages"
+msgstr "搜索你的短信"
+
+msgid "No results"
+msgstr "没有结果"
+
+msgid "Names, numbers and words in texts"
+msgstr "搜索短信中的姓名、号码和文字"
+
+msgid "Nothing matches "
+msgstr "没有匹配 "
+
+msgid "Blocked"
+msgstr "已拉黑"
+
+msgid "To: name or number"
+msgstr "收件人：姓名或号码"
+
+msgid "No messages yet. Say hello"
+msgstr "还没有消息。打个招呼吧"
+
+msgid "Send to "
+msgstr "发送到 "
+
+msgid "No contacts yet"
+msgstr "没有联系人"
+
+msgid "Type a number in To"
+msgstr "在收件人栏输入号码"
+
+msgid "Message"
+msgstr "消息"
+
+msgid "Delete the conversation with "
+msgstr "删除与以下号码的会话："
+
+msgid "All its messages go. This can't be undone"
+msgstr "其中所有消息都会删除，且无法撤销。"
+
+msgid "Delete this message?"
+msgstr "删除这条消息？"
+
+msgid " messages?"
+msgstr " 条消息？"
+
+msgid " conversations?"
+msgstr " 个会话？"
+
+msgid "All their messages go. This can't be undone"
+msgstr "所有相关消息都会删除，且无法撤销。"
+
+msgid "Phone"
+msgstr "电话"
+
+msgid "Recents"
+msgstr "最近通话"
+
+msgid "Contacts"
+msgstr "联系人"
+
+msgid "More"
+msgstr "更多"
+
+msgid "Enter a number"
+msgstr "输入号码"
+
+msgid "Call"
+msgstr "拨打"
+
+msgid "No calls yet"
+msgstr "还没有通话记录"
+
+msgid "Calls you make and receive show up here"
+msgstr "你拨打和接听的电话会显示在这里"
+
+msgid "Tap Contact to add one"
+msgstr "点“联系人”添加联系人"
+
+msgid "Contact"
+msgstr "联系人"
+
+msgid "Keypad"
+msgstr "拨号键盘"
+
+msgid "Not in your contacts"
+msgstr "不在联系人中"
+
+msgid "Favorite"
+msgstr "收藏"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Add contact"
+msgstr "添加联系人"
+
+msgid "Unblock"
+msgstr "取消拉黑"
+
+msgid "Block"
+msgstr "拉黑"
+
+msgid "Delete contact"
+msgstr "删除联系人"
+
+msgid "Keep"
+msgstr "保留"
+
+msgid "Import from file"
+msgstr "从文件导入"
+
+msgid "Export to file"
+msgstr "导出到文件"
+
+msgid "New contact"
+msgstr "新建联系人"
+
+msgid "Edit contact"
+msgstr "编辑联系人"
+
+msgid "Numbers starting with + or 00 keep their own country code"
+msgstr "以 + 或 00 开头的号码保留其国家/地区代码"
+
+msgid "Kind of number"
+msgstr "号码类型"
+
+msgid "Number"
+msgstr "号码"
+
+msgid "Remove number"
+msgstr "删除号码"
+
+msgid "Add number"
+msgstr "添加号码"
+
+msgid "Country code"
+msgstr "国家/地区代码"
+
+msgid "Search country or code"
+msgstr "搜索国家或代码"
+
+msgid "Incoming call, silent"
+msgstr "来电，静音"
+
+msgid "Incoming call"
+msgstr "来电"
+
+msgid "On hold"
+msgstr "通话保持中"
+
+msgid "Decline"
+msgstr "拒接"
+
+msgid "Answer"
+msgstr "接听"
+
+msgid "Unmute"
+msgstr "取消静音"
+
+msgid "Mute"
+msgstr "静音"
+
+msgid "Speaker"
+msgstr "扬声器"
+
+msgid "Resume"
+msgstr "恢复通话"
+
+msgid "Hold"
+msgstr "保持通话"
+
+msgid "End call"
+msgstr "挂断"
+
+msgid "Hide keypad"
+msgstr "隐藏键盘"
+
+msgid "No folders in here"
+msgstr "这里没有文件夹"
+
+msgid "Nothing in this folder"
+msgstr "文件夹为空"
+
+msgid "Save here"
+msgstr "保存到这里"
+
+msgid "Send "
+msgstr "发送 "
+
+msgid "Power"
+msgstr "电源"
+
+msgid "Volume +"
+msgstr "音量 +"
+
+msgid "Volume −"
+msgstr "音量 −"
+
+msgid "Channel +"
+msgstr "频道 +"
+
+msgid "Channel −"
+msgstr "频道 −"
+
+msgid "Find my TV"
+msgstr "查找我的电视"
+
+msgid "Which brand is your TV? The codes of that brand are tried first."
+msgstr "你的电视是什么品牌？会优先尝试该品牌的遥控码。"
+
+msgid "I don't know"
+msgstr "不知道"
+
+msgid "Try the most common codes first"
+msgstr "先尝试最常见的遥控码"
+
+msgid "Step {} of 6"
+msgstr "第 {} 步，共 6 步"
+
+msgid "Point the top of the phone at the TV. The phone has just sent a code. Did the TV turn on or off?\n\nIf it turned off, turn it on again with its own remote before you answer."
+msgstr "将手机顶部对准电视。手机刚发送了一个遥控码，电视开关机了吗？\n\n如果电视关掉了，请先用原装遥控器把它打开再回答。"
+
+msgid "The phone has just sent this key. Did the TV react (volume, mute or channel)?"
+msgstr "手机刚发送了这个按键码。电视有反应吗（音量、静音或频道）？"
+
+msgid "Code {} of {}"
+msgstr "第 {} 个码，共 {}"
+
+msgid "Yes, it worked"
+msgstr "是，有反应"
+
+msgid "No, try the next code"
+msgstr "没有，试下一个码"
+
+msgid "No, skip this key"
+msgstr "跳过此按键"
+
+msgid "Send it again"
+msgstr "再发送一次"
+
+msgid "Found it"
+msgstr "找到了"
+
+msgid "These keys work: {}.\nGive your TV a name to keep it."
+msgstr "这些按键可用：{}。\n给这台电视起个名字保存下来吧。"
+
+msgid "Name of the TV (Living room)"
+msgstr "电视名称（客厅）"
+
+msgid "No code worked"
+msgstr "没有匹配的遥控码"
+
+msgid "All the codes we know were tried. Check that the phone points at the TV (the infrared window is on its top edge), that the TV is on, and try again from the brand list."
+msgstr "已尝试所有已知遥控码。请确认手机顶部对准电视（红外发射窗在顶部边缘）、电视已开机，然后从品牌列表重试。"
+
+msgid "Start again"
+msgstr "重新开始"
+
+msgid "TV remote"
+msgstr "电视遥控器"
+
+msgid "Delete this TV"
+msgstr "删除此电视"
+
+msgid "Volume"
+msgstr "音量"
+
+msgid "Channel"
+msgstr "频道"
+
+msgid "Choose your TV"
+msgstr "选择你的电视"
+
+msgid "Play"
+msgstr "播放"
+
+msgid "They don't match, try again"
+msgstr "两次输入不一致，请重试"
+
+msgid "Wrong PIN"
+msgstr "PIN 码错误"
+
+msgid "Wrong pattern"
+msgstr "图案密码错误"
+
+msgid "Choose a PIN (4 to 8 digits)"
+msgstr "选择 PIN 码（4 到 8 位数字）"
+
+msgid "Draw a pattern (4 dots or more)"
+msgstr "绘制解锁图案（至少 4 个点）"
+
+msgid "Type it again"
+msgstr "再输入一次"
+
+msgid "Draw it again"
+msgstr "再绘制一次"
+
+msgid "Enter your PIN"
+msgstr "输入 PIN 码"
+
+msgid "Draw your pattern"
+msgstr "绘制解锁图案"
+
+msgid "Detox on"
+msgstr "极简模式已开启"
+
+msgid "Unlock to see it"
+msgstr "解锁后查看"
+
+msgid "Unlock to open it"
+msgstr "解锁后打开"
+
+msgid "Swipe up to unlock"
+msgstr "上滑解锁"
+
+msgid "No events"
+msgstr "没有日程"
+
+msgid "Nothing playing"
+msgstr "没有正在播放的内容"
+
+msgid "of "
+msgstr " / "
+
+msgid " MB, Android "
+msgstr " MB，Android "
+
+msgid "Memory and swap"
+msgstr "内存与交换分区"
+
+msgid "Memory"
+msgstr "内存"
+
+msgid "Battery"
+msgstr "电池"
+
+msgid "Storage"
+msgstr "存储空间"
+
+msgid "Weather"
+msgstr "天气"
+
+msgid "Playing"
+msgstr "播放中"
+
+msgid "Paused"
+msgstr "已暂停"
+
+msgid "None set"
+msgstr "未设置"
+
+msgid "No notes"
+msgstr "没有笔记"
+
+msgid "System "
+msgstr "系统 "
+
+msgid "Alarm "
+msgstr "闹钟 "
+
+msgid "Battery level not available"
+msgstr "无法读取电量"
+
+msgid "% battery"
+msgstr "% 电量"
+
+msgid "Widget"
+msgstr "小组件"
+
+msgid "Hold and drag to rearrange"
+msgstr "按住并拖动以重新排列"
+
+msgid "Now playing"
+msgstr "正在播放"
+
+msgid "Next event"
+msgstr "下一日程"
+
+msgid "Widgets"
+msgstr "小组件"
+
+msgid "Four at most: remove one first"
+msgstr "最多四个：请先移除一个"
+
+msgid "Tap + to add, hold to move"
+msgstr "点 + 添加，按住可移动"
+
+msgid "Big clock"
+msgstr "大时钟"
+
+msgid "Clock and three readings"
+msgstr "时钟加三项信息"
+
+msgid "On home"
+msgstr "在主屏幕上"
+
+msgid "Next alarm"
+msgstr "下一个闹钟"
+
+msgid "Customize big clock"
+msgstr "自定义大时钟"
+
+msgid "Background"
+msgstr "背景"
+
+msgid "Glass"
+msgstr "半透明"
+
+msgid "Solid"
+msgstr "纯色"
+
+msgid "Colour"
+msgstr "颜色"
+
+msgid "Clock size"
+msgstr "时钟大小"
+
+msgid "Shows (up to three)"
+msgstr "显示内容（最多三项）"
+
+msgid "Show the description"
+msgstr "显示日程描述"
+
+msgid "Show the time of the event"
+msgstr "显示日程时间"
+
+msgid "Show the artist"
+msgstr "显示歌手名"
+
+msgid "Show system, Android and swap"
+msgstr "显示系统、Android 与交换内存"
+
+msgid "Show the bar"
+msgstr "显示进度条"
+
+msgid "Customize "
+msgstr "自定义 "
+
+msgid "Text size"
+msgstr "文字大小"
+
+msgid "Shows"
+msgstr "显示项"
+
+msgid "Edit home screen"
+msgstr "编辑主屏幕"
+
+msgid "Delete folder"
+msgstr "删除文件夹"
+
+msgid "Dock is full"
+msgstr "底部栏已满"
+
+msgid "Add to dock"
+msgstr "添加到底部栏"
+
+msgid "Remove from dock"
+msgstr "移出底部栏"
+
+msgid "App info"
+msgstr "应用信息"
+
+msgid "Uninstall"
+msgstr "卸载"
+
+msgid "Uninstall "
+msgstr "卸载 "
+
+msgid "The app and all its data are removed from the tablet. You can install it again from the Store."
+msgstr "该应用及其所有数据将从平板移除，之后可从商店重新安装。"
+
+msgid "The app and all its data are removed from the phone. You can install it again from the Store."
+msgstr "该应用及其所有数据将从手机移除，之后可从商店重新安装。"
+
+msgid "Let go to put it on the home"
+msgstr "松开以放到主屏幕"
+
+msgid "Hold an app and drag it out"
+msgstr "按住应用并拖出来"
+
+msgid "On"
+msgstr "开"
+
+msgid "Off"
+msgstr "关"
+
+msgid "Edit tiles"
+msgstr "编辑开关磁贴"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Hold and drag to move · tap − to remove"
+msgstr "按住拖动调整位置 · 点 − 移除"
+
+msgid "Add tiles"
+msgstr "添加开关磁贴"
+
+msgid "Every tile is in use"
+msgstr "所有磁贴都已在使用"
+
+msgid "No notifications"
+msgstr "没有通知"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Clear all"
+msgstr "全部清除"
+
+msgid "Timer paused"
+msgstr "计时器已暂停"
+
+msgid "Stopwatch  "
+msgstr "秒表  "
+
+msgid "Next alarm  "
+msgstr "下一个闹钟  "
+
+msgid "Check"
+msgstr "检查"
+
+msgid " MB"
+msgstr " MB"
+
+msgid "Killed"
+msgstr "已结束"
+
+msgid "Built in"
+msgstr "内置"
+
+msgid "No recent apps"
+msgstr "没有最近运行的应用"
+
+msgid " MB freed"
+msgstr " MB 已释放"
+
+msgid " MB used"
+msgstr " MB 已使用"
+
+msgid "Swap "
+msgstr "交换内存 "
+
+msgid "Checking…"
+msgstr "正在检查…"
+
+msgid "Add account"
+msgstr "添加账户"
+
+msgid "Email or username"
+msgstr "邮箱或用户名"
+
+msgid "Server address"
+msgstr "服务器地址"
+
+msgid "Change password"
+msgstr "修改密码"
+
+msgid "New password"
+msgstr "新密码"
+
+msgid "Account added"
+msgstr "账户已添加"
+
+msgid "Its events show in the Calendar app after the first sync. Calendars found:"
+msgstr "首次同步后，其日程会显示在“日历”应用中。找到的日历："
+
+msgid "Pick a setting on the left"
+msgstr "在左侧选择一项设置"
+
+msgid "Search settings"
+msgstr "搜索设置"
+
+msgid "No settings match \""
+msgstr "没有匹配的设置：\""
+
+msgid "Network & internet"
+msgstr "网络与互联网"
+
+msgid "No Wi-Fi hardware found"
+msgstr "未找到 Wi-Fi 硬件"
+
+msgid "Wi-Fi, mobile data"
+msgstr "Wi-Fi、移动数据"
+
+msgid "Wi-Fi off"
+msgstr "Wi-Fi 已关闭"
+
+msgid "Connected devices"
+msgstr "已连接设备"
+
+msgid "Bluetooth, USB file transfer"
+msgstr "蓝牙、USB 文件传输"
+
+msgid "Recent apps, all apps, Android"
+msgstr "最近应用、全部应用、Android"
+
+msgid "Do Not Disturb"
+msgstr "勿扰模式"
+
+msgid "Level not available"
+msgstr "无法读取音量"
+
+msgid " · Charging"
+msgstr " · 充电中"
+
+msgid " used of "
+msgstr " 已用 / "
+
+msgid "Sound & vibration"
+msgstr "声音与振动"
+
+msgid "Ring"
+msgstr "响铃"
+
+msgid "Vibrate"
+msgstr "振动"
+
+msgid "Silent"
+msgstr "静音"
+
+msgid " · Volume "
+msgstr " · 音量 "
+
+msgid "Display & touch"
+msgstr "显示与触控"
+
+msgid "Brightness, navigation, screen timeout"
+msgstr "亮度、导航方式、自动熄屏"
+
+msgid "Wallpaper & home"
+msgstr "壁纸与主屏幕"
+
+msgid "Style, app names, widget, icons"
+msgstr "样式、应用名称、小组件、图标"
+
+msgid "Accessibility"
+msgstr "无障碍"
+
+msgid "Remove animations"
+msgstr "关闭动画特效"
+
+msgid "Security & lock screen"
+msgstr "安全与锁屏"
+
+msgid "PIN, pattern, lock screen shortcuts"
+msgstr "PIN、图案密码、锁屏快捷方式"
+
+msgid "Calendars on a server"
+msgstr "服务器上的日历"
+
+msgid "Location"
+msgstr "位置信息"
+
+msgid "GPS"
+msgstr "GPS 定位"
+
+msgid "Android apps"
+msgstr "Android 应用"
+
+msgid "Downloading"
+msgstr "下载中"
+
+msgid "Setting up"
+msgstr "设置中"
+
+msgid "Starting"
+msgstr "启动中"
+
+msgid "Running"
+msgstr "运行中"
+
+msgid "Suspended"
+msgstr "已休眠"
+
+msgid "Not set up"
+msgstr "未配置"
+
+msgid "System"
+msgstr "系统"
+
+msgid "Languages, time, reset"
+msgstr "语言、时间与重置"
+
+msgid "System update"
+msgstr "系统更新"
+
+msgid "Update available: "
+msgstr "可用更新："
+
+msgid "About tablet"
+msgstr "关于平板"
+
+msgid "About phone"
+msgstr "关于手机"
+
+msgid "Try it (demo only)"
+msgstr "试用（仅演示）"
+
+msgid "Simulate incoming call"
+msgstr "模拟来电"
+
+msgid "Rings in 2 seconds"
+msgstr "2 秒后响铃"
+
+msgid "Simulate new message"
+msgstr "模拟新短信"
+
+msgid "Arrives in 2 seconds"
+msgstr "2 秒后送达"
+
+msgid "Show volume panel"
+msgstr "显示音量面板"
+
+msgid "Like pressing a volume key"
+msgstr "如同按下音量键"
+
+msgid "Internet"
+msgstr "互联网"
+
+msgid "Use Wi-Fi"
+msgstr "使用 Wi-Fi"
+
+msgid "Wi-Fi is off"
+msgstr "Wi-Fi 已关闭"
+
+msgid "Looking for networks"
+msgstr "正在搜索网络"
+
+msgid "Available networks"
+msgstr "可用网络"
+
+msgid "Connected"
+msgstr "已连接"
+
+msgid "Connect"
+msgstr "连接"
+
+msgid "Ring and notifications"
+msgstr "铃声与通知"
+
+msgid "Music, videos and apps"
+msgstr "音乐、视频与应用"
+
+msgid "Alarms and timers"
+msgstr "闹钟与计时器"
+
+msgid "Alarm sound"
+msgstr "闹钟铃声"
+
+msgid "Sunrise"
+msgstr "日出"
+
+msgid "Bells"
+msgstr "钟声"
+
+msgid "Wake up"
+msgstr "唤醒"
+
+msgid "Phone ringtone"
+msgstr "来电铃声"
+
+msgid "Lakeside"
+msgstr "湖畔"
+
+msgid "Overtake"
+msgstr "超越"
+
+msgid "Lumen"
+msgstr "流光"
+
+msgid "Notification sound"
+msgstr "通知提示音"
+
+msgid "Pop"
+msgstr "轻弹"
+
+msgid "Chime"
+msgstr "风铃"
+
+msgid "Drop"
+msgstr "水滴"
+
+msgid "Vibrate when ringing"
+msgstr "响铃时振动"
+
+msgid "Also vibrate for calls"
+msgstr "来电同时振动"
+
+msgid "Charging sound"
+msgstr "充电提示音"
+
+msgid "When you plug in the charger"
+msgstr "插入充电器时播放"
+
+msgid "Low battery alert"
+msgstr "低电量提醒"
+
+msgid "A sound with the low battery warning"
+msgstr "电量不足警告时播放提示音"
+
+msgid "Screen lock sound"
+msgstr "锁屏提示音"
+
+msgid "Power key on and off"
+msgstr "电源键按下或点亮屏幕时"
+
+msgid "Touch vibration"
+msgstr "触摸振动"
+
+msgid "A light buzz on buttons and switches"
+msgstr "按钮和开关上轻微震动反馈"
+
+msgid "Keyboard"
+msgstr "键盘"
+
+msgid "Typing"
+msgstr "打字"
+
+msgid "Vibrate on keypress"
+msgstr "按键时振动"
+
+msgid "A light tick on every key"
+msgstr "每次按键轻微震动"
+
+msgid "Popup on keypress"
+msgstr "按键弹窗预览"
+
+msgid "Show the letter above your finger"
+msgstr "在手指上方显示字母"
+
+msgid "Brightness"
+msgstr "亮度"
+
+msgid "Adaptive brightness"
+msgstr "自动亮度"
+
+msgid "Follows the light around you"
+msgstr "随周围环境光线自动调整"
+
+msgid "Bright by day, dim at night"
+msgstr "白天明亮，夜晚柔和"
+
+msgid "Rotation"
+msgstr "屏幕旋转"
+
+msgid "Auto-rotate screen"
+msgstr "自动旋转屏幕"
+
+msgid "Apps turn with the tablet, the home stays upright"
+msgstr "应用随平板旋转，主屏幕保持竖直"
+
+msgid "Apps turn with the phone, the home stays upright"
+msgstr "应用随手机旋转，主屏幕保持竖直"
+
+msgid "Needs a sensor driver"
+msgstr "需要传感器驱动支持"
+
+msgid "Night Light"
+msgstr "护眼模式（暖色屏）"
+
+msgid "Tints the screen amber, easier on the eyes"
+msgstr "将屏幕色调调暖，夜间观看更舒适"
+
+msgid "Night Light settings"
+msgstr "护眼模式设置"
+
+msgid "Intensity and schedule"
+msgstr "强度与定时计划"
+
+msgid "System navigation"
+msgstr "系统导航方式"
+
+msgid "3-button navigation"
+msgstr "三键导航"
+
+msgid "Gesture navigation"
+msgstr "手势导航"
+
+msgid "Hardware keys"
+msgstr "实体按键"
+
+msgid "Gestures"
+msgstr "手势"
+
+msgid "What pressing power twice opens"
+msgstr "双击电源键打开"
+
+msgid "Display size"
+msgstr "显示大小"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Screen timeout"
+msgstr "自动熄屏时间"
+
+msgid "15 seconds"
+msgstr "15 秒"
+
+msgid "30 seconds"
+msgstr "30 秒"
+
+msgid "1 minute"
+msgstr "1 分钟"
+
+msgid "2 minutes"
+msgstr "2 分钟"
+
+msgid "5 minutes"
+msgstr "5 分钟"
+
+msgid "Never"
+msgstr "永不"
+
+msgid "Frame rate"
+msgstr "帧率"
+
+msgid "Battery Saver on"
+msgstr "省电模式已开启"
+
+msgid "On battery"
+msgstr "使用电池时"
+
+msgid "Since last charge"
+msgstr "自上次充电以来"
+
+msgid "Use the tablet on battery for a while to see the apps here"
+msgstr "使用电池运行平板一段时间后，这里会显示应用耗电"
+
+msgid "Use the phone on battery for a while to see the apps here"
+msgstr "使用电池运行手机一段时间后，这里会显示应用耗电"
+
+msgid "Battery Saver"
+msgstr "省电模式"
+
+msgid "slower graphics"
+msgstr "降低图形性能"
+
+msgid "Turn on automatically"
+msgstr "自动开启"
+
+msgid "At "
+msgstr "电量低于 "
+
+msgid "%, off again on the charger"
+msgstr "% 时开启，充电时关闭"
+
+msgid "Alerts"
+msgstr "提醒与警告"
+
+msgid "Low battery warning"
+msgstr "低电量警告"
+
+msgid "A notification at "
+msgstr "在电量达到以下数值时发出通知："
+
+msgid "Standby"
+msgstr "待机休眠"
+
+msgid "Close apps in standby"
+msgstr "待机时关闭应用"
+
+msgid "A minute after the screen goes off"
+msgstr "熄屏一分钟后关闭"
+
+msgid "Keep running"
+msgstr "保持后台运行"
+
+msgid "Battery health"
+msgstr "电池健康"
+
+msgid "Health"
+msgstr "健康状态"
+
+msgid "Charge cycles"
+msgstr "充放电循环次数"
+
+msgid "used of "
+msgstr "已用 / "
+
+msgid "What uses the space"
+msgstr "存储空间占用"
+
+msgid "Measuring apps and files"
+msgstr "正在统计应用和文件大小"
+
+msgid "Memory (RAM)"
+msgstr "运行内存（RAM）"
+
+msgid "{} of {} MB in use"
+msgstr "已使用 {} / {} MB"
+
+msgid "Suspending"
+msgstr "正在休眠"
+
+msgid "Set up failed"
+msgstr "配置失败"
+
+msgid "Please wait…"
+msgstr "请稍候…"
+
+msgid "Set up"
+msgstr "配置"
+
+msgid "Suspend"
+msgstr "休眠"
+
+msgid "Start"
+msgstr "启动"
+
+msgid "Ready at start"
+msgstr "开机就绪"
+
+msgid "Android starts by itself after the tablet turns on, then sleeps. The first Android app opens in seconds instead of about a minute, but Android keeps memory busy"
+msgstr "平板开机后 Android 自动启动然后休眠。第一个 Android 应用几秒即可打开（而不是约一分钟），但 Android 会持续占用内存"
+
+msgid "Android starts by itself after the phone turns on, then sleeps. The first Android app opens in seconds instead of about a minute, but Android keeps memory busy"
+msgstr "手机开机后 Android 自动启动然后休眠。第一个 Android 应用几秒即可打开（而不是约一分钟），但 Android 会持续占用内存"
+
+msgid "Cheip Bridge (experimental)"
+msgstr "Cheip Bridge（实验性功能）"
+
+msgid "Removing…"
+msgstr "正在移除…"
+
+msgid "Opens an Android app by itself, with no second system behind it. While it is on, the APK files you open in Files are installed with it. The first opening of each app takes about half a minute, and many apps do not work yet, above all the ones that need Google"
+msgstr "无需完整 Android 系统即可直接运行 Android 应用。开启后，在“文件”中打开的 APK 会用它安装。每个应用首次打开约需半分钟，许多应用尚不可用（尤其是依赖 Google 服务的应用）"
+
+msgid "Download and install"
+msgstr "下载并安装"
+
+msgid "Check for update"
+msgstr "检查更新"
+
+msgid "Its own folder, removed with it"
+msgstr "独立文件夹，随应用一起删除"
+
+msgid "Managed by Android"
+msgstr "由 Android 管理"
+
+msgid "Installed from the Linux repositories"
+msgstr "安装自 Linux 软件仓库"
+
+msgid "Part of Cheip OS"
+msgstr "Cheip OS 的一部分"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "From Android"
+msgstr "来自 Android"
+
+msgid "Updated with the system"
+msgstr "随系统一起更新"
+
+msgid "Permissions"
+msgstr "权限"
+
+msgid "Home screen"
+msgstr "主屏幕"
+
+msgid "App names"
+msgstr "应用名称"
+
+msgid "Show the name under each app"
+msgstr "在每个应用下方显示名称"
+
+msgid "Home widgets"
+msgstr "主屏幕小组件"
+
+msgid "Hold an empty spot on the home to add or move them"
+msgstr "长按主屏幕空白处添加或移动小组件"
+
+msgid "Home grid"
+msgstr "主屏幕网格"
+
+msgid " (columns x rows)"
+msgstr "（列 × 行）"
+
+msgid " columns"
+msgstr " 列"
+
+msgid "As many columns as fit"
+msgstr "自动适应屏幕的列数"
+
+msgid ", next to the big clock"
+msgstr "，显示在大时钟旁"
+
+msgid "Icon size"
+msgstr "图标大小"
+
+msgid "Normal"
+msgstr "标准"
+
+msgid "Wallpaper"
+msgstr "壁纸"
+
+msgid "Color palette"
+msgstr "配色方案"
+
+msgid "Color style"
+msgstr "配色风格"
+
+msgid "Tonal"
+msgstr "柔和色调"
+
+msgid "Vibrant"
+msgstr "鲜艳"
+
+msgid "Expressive"
+msgstr "活力表现"
+
+msgid "Neutral"
+msgstr "中性灰调"
+
+msgid "Mono"
+msgstr "单色"
+
+msgid "AMOLED black"
+msgstr "AMOLED 纯黑"
+
+msgid "Black everywhere, wallpaper included, with Lumia colours"
+msgstr "全黑背景（含壁纸），搭配 Lumia 配色"
+
+msgid "Theme"
+msgstr "主题"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Auto"
+msgstr "自动"
+
+msgid "Icon shape"
+msgstr "图标形状"
+
+msgid "Icon pack"
+msgstr "图标包"
+
+msgid "Themed"
+msgstr "主题化图标"
+
+msgid "Icons follow your wallpaper colors"
+msgstr "图标跟随壁纸配色"
+
+msgid "Colorful"
+msgstr "多彩"
+
+msgid "Each app with its own color"
+msgstr "每个应用保留自己的颜色"
+
+msgid "Monochrome"
+msgstr "单色"
+
+msgid "Neutral icons, no color"
+msgstr "中性灰图标，无彩色"
+
+msgid "Outline"
+msgstr "线性轮廓"
+
+msgid "Thin outline, transparent"
+msgstr "细线轮廓，透明填充"
+
+msgid "Keep running in standby"
+msgstr "待机时保持运行"
+
+msgid "The others close a minute after the screen goes off"
+msgstr "其他应用会在熄屏一分钟后关闭"
+
+msgid "  ·  always"
+msgstr "  ·  始终保留"
+
+msgid "Changing language…"
+msgstr "正在切换语言…"
+
+msgid "Welcome to Cheip OS"
+msgstr "欢迎使用 Cheip OS"
+
+msgid "Let's set your time zone, the date and the time. It takes ten seconds."
+msgstr "我们来设置时区、日期和时间，只需十秒钟。"
+
+msgid "Get started"
+msgstr "开始使用"
+
+msgid "The clock follows it, summer time included."
+msgstr "时钟将按此时区运行（含夏令时）。"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Next"
+msgstr "下一步"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Getting things ready"
+msgstr "正在为你准备"
+
+msgid "Your home is almost here"
+msgstr "主屏幕即将呈现"
+
+msgid "Share"
+msgstr "分享"
+
+msgid "Enter SIM PIN"
+msgstr "输入 SIM 卡 PIN 码"
+
+msgid "Enter the PUK"
+msgstr "输入 PUK 码"
+
+msgid "Choose a new SIM PIN"
+msgstr "设置新的 SIM 卡 PIN 码"
+
+msgid "Checking..."
+msgstr "检查中…"
+
+msgid "Wrong code, "
+msgstr "密码错误，剩余 "
+
+msgid " try left"
+msgstr " 次机会"
+
+msgid " tries left"
+msgstr " 次尝试机会"
+
+msgid "Wrong code"
+msgstr "密码错误"
+
+msgid "The SIM is locked. The PUK is on the card it came in"
+msgstr "SIM 卡已锁定，PUK 码在随卡附带的卡片上"
+
+msgid "Skip"
+msgstr "跳过"
+
+msgid "Camera"
+msgstr "相机"
+
+msgid "Microphone"
+msgstr "麦克风"
+
+msgid "Off until you allow them. A change counts the next time the app starts"
+msgstr "未授权前保持关闭。更改将在下次启动应用时生效"
+
+msgid "About this app"
+msgstr "关于此应用"
+
+msgid "Updates"
+msgstr "更新"
+
+msgid "All your apps are up to date"
+msgstr "所有应用均已是最新"
+
+msgid "1 app can be updated"
+msgstr "有 1 个应用可更新"
+
+msgid " apps can be updated"
+msgstr " 个应用可更新"
+
+msgid "Update all"
+msgstr "全部更新"
+
+msgid "Up to date"
+msgstr "已是最新"
+
+msgid "Cheip OS checks for app updates every few hours"
+msgstr "Cheip OS 每几小时检查一次应用更新"
+
+msgid "Store"
+msgstr "应用商店"
+
+msgid "Updates ("
+msgstr "更新（"
+
+msgid "Search apps"
+msgstr "搜索应用"
+
+msgid "No apps yet"
+msgstr "暂无应用"
+
+msgid "Connect to Wi-Fi and open the Store again"
+msgstr "请连接 Wi-Fi 后重新打开应用商店"
+
+msgid "Nothing found"
+msgstr "未找到内容"
+
+msgid "Try another name or a category"
+msgstr "换个名称或分类试试"
+
+msgid "1 update available"
+msgstr "有 1 个可用更新"
+
+msgid " updates available"
+msgstr " 个可用更新"
+
+msgid " and "
+msgstr " 和 "
+
+msgid "Humidity"
+msgstr "湿度"
+
+msgid "Wind"
+msgstr "风速"
+
+msgid "Sun"
+msgstr "日照"
+
+msgid "Next hours"
+msgstr "未来几小时"
+
+msgid "This week"
+msgstr "本周"
+
+msgid "Data: open-meteo.com"
+msgstr "数据来源：open-meteo.com"
+
+msgid "City or town"
+msgstr "城市或乡镇"
+
+msgid "Finding where you are…"
+msgstr "正在定位你的位置…"
+
+msgid "Use my location"
+msgstr "使用我的位置"
+
+msgid "Outside or near a window it takes less"
+msgstr "在室外或窗边定位更快"
+
+msgid "With the GPS"
+msgstr "使用 GPS 定位"
+
+msgid "   Your places"
+msgstr "   我的地点"
+
+msgid "Turn on location?"
+msgstr "开启位置服务？"
+
+msgid "Weather uses the GPS to find where you are. You can turn it off again from the quick settings."
+msgstr "“天气”使用 GPS 确定你的位置，之后可在快捷设置里再次关闭。"
+
+msgid "Turn on"
+msgstr "开启"
+
+msgid "Loading…"
+msgstr "加载中…"
+
+msgid "Search or type an address"
+msgstr "搜索或输入网址"
+
+msgid "1 tab"
+msgstr "1 个标签页"
+
+msgid "Lite"
+msgstr "精简模式"
+
+msgid "No ads, no trackers, faster pages"
+msgstr "无广告、无追踪器，网页加载更快"
+
+msgid "Remove bookmark"
+msgstr "移除书签"
+
+msgid "Add to bookmarks"
+msgstr "添加书签"
+
+msgid "Add to home screen"
+msgstr "添加到主屏幕"
+
+msgid "Start page"
+msgstr "起始页"
+
+msgid "Tabs"
+msgstr "标签页"
+
+msgid "Icon"
+msgstr "图标"
+
+msgid "Site"
+msgstr "网站"
+
+msgid "Novagram"
+msgstr "Novagram"
+
+msgid "To get started you need API credentials. Go to my.telegram.org, sign in, create an application and paste your api_id and api_hash here."
+msgstr "开始使用前需要 API 凭据：前往 my.telegram.org 登录并创建应用，然后把 api_id 和 api_hash 粘贴到这里。"
+
+msgid "Enter your phone number to receive the code."
+msgstr "输入你的手机号以接收验证码。"
+
+msgid "Check the Telegram app or your SMS. Sent to "
+msgstr "请查看 Telegram 应用或短信，验证码已发送至 "
+
+msgid "Enter your 2FA password."
+msgstr "请输入两步验证（2FA）密码。"
+
+msgid " Hint: "
+msgstr " 提示："
+
+msgid "Connecting."
+msgstr "连接中。"
+
+msgid "API ID"
+msgstr "API ID"
+
+msgid "Phone number (with country code)"
+msgstr "手机号码（含国家代码）"
+
+msgid "Code received"
+msgstr "验证码已收到"
+
+msgid "2FA password"
+msgstr "两步验证密码"
+
+msgid "API Hash"
+msgstr "API Hash"
+
+msgid "Change number"
+msgstr "更换号码"
+
+msgid "Start over"
+msgstr "重新开始"
+
+msgid "Continue"
+msgstr "继续"
+
+msgid "Sending…"
+msgstr "发送中…"
+
+msgid "Send code"
+msgstr "发送验证码"
+
+msgid "Verifying…"
+msgstr "验证中…"
+
+msgid "Novagram talks only to Telegram's servers. The account key stays on this device."
+msgstr "Novagram 只与 Telegram 服务器通信，账户密钥保存在本设备上。"
+
+msgid "You: "
+msgstr "你："
+
+msgid "Chats"
+msgstr "聊天"
+
+msgid "Groups"
+msgstr "群组"
+
+msgid "Channels"
+msgstr "频道"
+
+msgid "Search chats"
+msgstr "搜索聊天"
+
+msgid "No results for “"
+msgstr "没有关于“"
+
+msgid "No chats yet."
+msgstr "暂无聊天。"
+
+msgid "No groups."
+msgstr "没有群组。"
+
+msgid "No channels."
+msgstr "没有频道。"
+
+msgid "edited "
+msgstr "已编辑 "
+
+msgid "Earlier messages"
+msgstr "更早的消息"
+
+msgid "No messages here yet"
+msgstr "这里还没有消息"
+
+msgid "Only admins can write here"
+msgstr "仅管理员可在此发言"
+
+msgid "‹  Slide to cancel"
+msgstr "‹  滑动取消"
+
+msgid "Turn notifications on"
+msgstr "开启通知"
+
+msgid "Mute notifications"
+msgstr "静音通知"
+
+msgid "View profile"
+msgstr "查看个人资料"
+
+msgid "Info"
+msgstr "详情"
+
+msgid "Clear chat"
+msgstr "清空聊天记录"
+
+msgid "Leave group"
+msgstr "退出群组"
+
+msgid "Leave channel"
+msgstr "退出频道"
+
+msgid "Delete chat"
+msgstr "删除聊天"
+
+msgid "Clear all the messages of this chat? Only for you, the others keep them."
+msgstr "清空此聊天的全部消息？只对你删除，对方仍保留。"
+
+msgid "Leave this group?"
+msgstr "退出此群组？"
+
+msgid "Leave this channel?"
+msgstr "退出此频道？"
+
+msgid "Delete this chat? Only for you."
+msgstr "删除此聊天？仅删除你这边的记录。"
+
+msgid "Clear"
+msgstr "清空"
+
+msgid "Leave"
+msgstr "退出"
+
+msgid "They go away for everyone in the chat."
+msgstr "将对聊天中的所有人删除。"
+
+msgid "Your own go away for everyone; the others only here, where Telegram allows it."
+msgstr "你发送的消息对所有人删除；他人的消息仅在本地删除（视 Telegram 规则而定）。"
+
+msgid "Forward to"
+msgstr "转发到"
+
+msgid "Send to"
+msgstr "发送到"
+
+msgid "New message"
+msgstr "新建消息"
+
+msgid "Name or @username"
+msgstr "姓名或 @用户名"
+
+msgid "Look for @"
+msgstr "在 Telegram 上查找 @"
+
+msgid " on Telegram"
+msgstr "（Telegram 用户名）"
+
+msgid "No contact with this name. Look for the @name above."
+msgstr "没有此姓名的联系人，请在上方搜索 @用户名。"
+
+msgid "No contacts in this account yet."
+msgstr "此账户还没有联系人。"
+
+msgid "Pick a chat"
+msgstr "选择一个聊天"
+
+msgid "Bio"
+msgstr "个人简介"
+
+msgid "Change profile photo"
+msgstr "更换头像"
+
+msgid "Signed in on this device"
+msgstr "已在本设备登录"
+
+msgid "My profile and photo"
+msgstr "我的资料与头像"
+
+msgid "Refresh chats"
+msgstr "刷新聊天列表"
+
+msgid "Sign out"
+msgstr "退出登录"
+
+msgid "Telegram call"
+msgstr "Telegram 通话"
+
+msgid "Ringing…"
+msgstr "响铃中…"
+
+msgid "Exchanging keys…"
+msgstr "正在交换密钥…"
+
+msgid "Reconnecting…"
+msgstr "正在重新连接…"
+
+msgid "End-to-end encrypted"
+msgstr "端到端加密"
+
+msgid "Novagram call"
+msgstr "Novagram 通话"
+
+msgid "Restaurants"
+msgstr "餐厅"
+
+msgid "Cafés"
+msgstr "咖啡馆"
+
+msgid "Supermarkets"
+msgstr "超市"
+
+msgid "Fuel"
+msgstr "加油站"
+
+msgid "Pharmacies"
+msgstr "药店"
+
+msgid "Parking"
+msgstr "停车场"
+
+msgid "Hotels"
+msgstr "酒店"
+
+msgid "Search here"
+msgstr "在此区域搜索"
+
+msgid "© OpenStreetMap · OpenFreeMap"
+msgstr "© OpenStreetMap · OpenFreeMap"
+
+msgid "The map needs the network the first time. The places you see stay on the phone for later."
+msgstr "地图首次使用需要联网。浏览过的地点会保存在手机上供离线使用。"
+
+msgid "Finding the way…"
+msgstr "正在规划路线…"
+
+msgid "Directions"
+msgstr "路线导航"
+
+msgid "arrival "
+msgstr "预计到达 "
+
+msgid "Hide steps"
+msgstr "收起步骤"
+
+msgid "Steps"
+msgstr "详细步骤"
+
+msgid "Then: "
+msgstr "然后："
+
+msgid "Places, addresses, streets"
+msgstr "地点、地址、街道"
+
+msgid "Nothing found. Try with the town too"
+msgstr "未找到，请连同城市名一起搜索"
+
+msgid "Maps shows where you are and guides you from there. The position stays on the phone."
+msgstr "地图显示你的当前位置并提供导航。位置信息仅保留在手机上。"
+
+msgid "Not now"
+msgstr "暂不"
+
+msgid "Open a file from the folder, or make a new one"
+msgstr "从文件夹打开文件，或新建文件"
+
+msgid "New file"
+msgstr "新建文件"
+
+msgid "Terminal"
+msgstr "终端"
+
+msgid "error"
+msgstr "个错误"
+
+msgid "errors"
+msgstr "个错误"
+
+msgid "warning"
+msgstr "个警告"
+
+msgid "warnings"
+msgstr "个警告"
+
+msgid "Open folder"
+msgstr "打开文件夹"
+
+msgid "Problems"
+msgstr "问题"
+
+msgid "Check again"
+msgstr "重新检查"
+
+msgid "Fix with the assistant"
+msgstr "让 AI 助手修复"
+
+msgid "No problems found"
+msgstr "未发现问题"
+
+msgid "Line "
+msgstr "第 "
+
+msgid "Assistant"
+msgstr "AI 助手"
+
+msgid "The assistant uses your own key of an AI service (Anthropic, or one that speaks the OpenAI API). It stays on this phone and goes only to that service, only when you ask."
+msgstr "助手使用你自己的 AI 服务密钥（Anthropic，或兼容 OpenAI API 的服务）。密钥只保存在这部手机上，且仅在你发起请求时发送给该服务。"
+
+msgid "Add my key"
+msgstr "填入我的密钥"
+
+msgid "Fix the problems"
+msgstr "修复这些问题"
+
+msgid "Explain"
+msgstr "解释代码"
+
+msgid "Improve"
+msgstr "改进代码"
+
+msgid "Write tests"
+msgstr "编写测试"
+
+msgid "Ask about this file"
+msgstr "询问关于此文件的问题"
+
+msgid "Thinking…"
+msgstr "正在思考…"
+
+msgid "Replace the selection"
+msgstr "替换所选内容"
+
+msgid "Put it at the cursor"
+msgstr "插入到光标处"
+
+msgid "New file with it"
+msgstr "以此新建文件"
+
+msgid "Find and replace"
+msgstr "查找与替换"
+
+msgid "Find"
+msgstr "查找"
+
+msgid "Replace with"
+msgstr "替换为"
+
+msgid "Replace"
+msgstr "替换"
+
+msgid "Code"
+msgstr "代码"
+
+msgid "Save as"
+msgstr "另存为"
+
+msgid "Service: write anthropic, or the address of a service with the OpenAI API (https://…/v1)."
+msgstr "服务：填写 anthropic，或兼容 OpenAI API 的服务地址（https://…/v1）。"
+
+msgid "Model (empty: the service's default)"
+msgstr "模型（留空则使用该服务的默认模型）"
+
+msgid "Your API key"
+msgstr "你的 API 密钥"
+
+msgid "This file has changes that are not saved."
+msgstr "此文件有未保存的更改。"
+
+msgid "Discard"
+msgstr "放弃更改"
+
+msgid "January"
+msgstr "一月"
+
+msgid "February"
+msgstr "二月"
+
+msgid "March"
+msgstr "三月"
+
+msgid "April"
+msgstr "四月"
+
+msgid "May"
+msgstr "五月"
+
+msgid "June"
+msgstr "六月"
+
+msgid "July"
+msgstr "七月"
+
+msgid "August"
+msgstr "八月"
+
+msgid "September"
+msgstr "九月"
+
+msgid "October"
+msgstr "十月"
+
+msgid "November"
+msgstr "十一月"
+
+msgid "December"
+msgstr "十二月"
+
+msgid "Monday"
+msgstr "星期一"
+
+msgid "Tuesday"
+msgstr "星期二"
+
+msgid "Wednesday"
+msgstr "星期三"
+
+msgid "Thursday"
+msgstr "星期四"
+
+msgid "Friday"
+msgstr "星期五"
+
+msgid "Saturday"
+msgstr "星期六"
+
+msgid "Sunday"
+msgstr "星期日"
+
+msgid "Linux apps"
+msgstr "Linux 应用"
+
+msgid "Photos and videos"
+msgstr "照片与视频"
+
+msgid "Documents"
+msgstr "文档"
+
+msgid "Downloads"
+msgstr "下载"
+
+msgid "Android system"
+msgstr "Android 系统"
+
+msgid "All apps"
+msgstr "所有应用"
+
+msgid "Erase all data"
+msgstr "清除所有数据"
+
+msgid "Show all notifications"
+msgstr "显示全部通知"
+
+msgid "Don't show notifications"
+msgstr "不显示通知"
+
+msgid "None"
+msgstr "无"
+
+msgid "4 columns, rows that fit"
+msgstr "4 列，行数自适应"
+
+msgid "4 x 4 (columns x rows)"
+msgstr "4 × 4（列 × 行）"
+
+msgid "2 columns, big icons"
+msgstr "2 列，大图标"
+
+msgid "7 columns"
+msgstr "7 列"
+
+msgid "6 columns"
+msgstr "6 列"
+
+msgid "5 columns"
+msgstr "5 列"
+
+msgid "4 columns"
+msgstr "4 列"
+
+msgid "3 columns"
+msgstr "3 列"
+
+msgid "Sunset to sunrise"
+msgstr "日落到日出"
+
+msgid "Waydroid not installed"
+msgstr "未安装 Waydroid"
+
+msgid "About 600 MB over Wi-Fi, downloaded once"
+msgstr "约 600 MB，通过 Wi-Fi 下载一次"
+
+msgid "About 1.1 GB over Wi-Fi, downloaded once"
+msgstr "约 1.1 GB，通过 Wi-Fi 下载一次"
+
+msgid "Running. It suspends after 2 minutes with no Android apps"
+msgstr "运行中。2 分钟无 Android 应用运行后将进入休眠"
+
+msgid "Suspended. It starts by itself when you open an Android app"
+msgstr "已休眠。打开 Android 应用时会自动唤醒"
+
+msgid "Setting up Android…"
+msgstr "正在配置 Android…"
+
+msgid "Not reported"
+msgstr "未报告"
+
+msgid "Not reported by the driver"
+msgstr "驱动未报告"
+
+msgid "System and updates"
+msgstr "系统与更新"
+
+msgid "Updates of Cheip OS, Android"
+msgstr "Cheip OS 与 Android 更新"
+
+msgid "App updates"
+msgstr "应用更新"
+
+msgid "In"
+msgstr "于"
+
+msgid "nothing"
+msgstr "不提醒"
+
+msgid "Once"
+msgstr "单次"
+
+msgid "Every day"
+msgstr "每天"
+
+msgid "Weekdays"
+msgstr "工作日"
+
+msgid "Weekends"
+msgstr "周末"
+
+msgid "Mostly clear"
+msgstr "大部晴朗"
+
+msgid "Partly cloudy"
+msgstr "局部多云"
+
+msgid "Cloudy"
+msgstr "阴天"
+
+msgid "Fog"
+msgstr "雾"
+
+msgid "Drizzle"
+msgstr "毛毛雨"
+
+msgid "Rain"
+msgstr "雨"
+
+msgid "Heavy rain"
+msgstr "大雨"
+
+msgid "Snow"
+msgstr "雪"
+
+msgid "Showers"
+msgstr "阵雨"
+
+msgid "Heavy showers"
+msgstr "强阵雨"
+
+msgid "Snow showers"
+msgstr "阵雪"
+
+msgid "Thunderstorm"
+msgstr "雷暴"
+
+msgid "This file is too big to edit here"
+msgstr "文件过大，无法在此编辑"
+
+msgid "This is not a text file"
+msgstr "这不是文本文件"
+
+msgid "Could not save"
+msgstr "无法保存"
+
+msgid "The terminal could not start"
+msgstr "无法启动终端"
+
+msgid "Add your API key first"
+msgstr "请先填入你的 API 密钥"
+
+msgid "Code is not allowed to use the network (Settings, Apps)"
+msgstr "未允许“代码”使用网络（请在“设置 > 应用”中开启）"
+
+msgid "Open a file first"
+msgstr "请先打开一个文件"
+
+msgid "The assistant did not answer."
+msgstr "AI 助手未作答。"
+
+msgid "A file with this name is already there"
+msgstr "同名文件已存在"
+
+msgid "Could not rename it"
+msgstr "重命名失败"
+
+msgid "Saved"
+msgstr "已保存"
+
+msgid "A copy is in Downloads"
+msgstr "副本已放入下载目录"
+
+msgid "Waiting for your position: turn on the location and step outside"
+msgstr "正在等待定位：请开启定位并到室外"
+
+msgid "No way found between these two points"
+msgstr "未找到两点之间的路线"
+
+msgid "Directions are not available now. Check the connection"
+msgstr "路线服务暂不可用，请检查网络连接"
+
+msgid "Finding a new way…"
+msgstr "正在重新规划路线…"
+
+msgid "Recalculating"
+msgstr "重新计算路线中"
+
+msgid "You have arrived"
+msgstr "你已到达目的地"
+
+msgid "Network is turned off for Maps in Settings > Apps"
+msgstr "已在“设置 > 应用”中关闭“地图”的联网权限"
+
+msgid "Finding your position. Outdoors it takes less"
+msgstr "正在定位。在室外定位更快"
+
+msgid "Search is not available now. Check the connection"
+msgstr "搜索暂不可用，请检查网络连接"
+
+msgid "Nothing of this kind nearby"
+msgstr "附近没有此类地点"
+
+msgid "Dropped pin"
+msgstr "图钉标记点"
+
+msgid "Yesterday"
+msgstr "昨天"
+
+msgid "Photo"
+msgstr "照片"
+
+msgid "Sticker"
+msgstr "贴纸"
+
+msgid "Voice message"
+msgstr "语音消息"
+
+msgid "GIF"
+msgstr "GIF 动图"
+
+msgid "Video"
+msgstr "视频"
+
+msgid "File"
+msgstr "文件"
+
+msgid "Poll"
+msgstr "投票"
+
+msgid "Place"
+msgstr "位置"
+
+msgid "Dice"
+msgstr "骰子"
+
+msgid "Attachment"
+msgstr "附件"
+
+msgid "Someone"
+msgstr "某人"
+
+msgid "%1 created the group “%2”"
+msgstr "%1 创建了群组“%2”"
+
+msgid "Channel created"
+msgstr "频道已创建"
+
+msgid "%1 changed the name to “%2”"
+msgstr "%1 将名称改为“%2”"
+
+msgid "%1 changed the picture"
+msgstr "%1 更换了头像"
+
+msgid "%1 removed the picture"
+msgstr "%1 移除了头像"
+
+msgid "%1 added someone"
+msgstr "%1 添加了成员"
+
+msgid "%1 left"
+msgstr "%1 离开了"
+
+msgid "%1 joined"
+msgstr "%1 加入了"
+
+msgid "%1 pinned a message"
+msgstr "%1 置顶了一条消息"
+
+msgid "Video call"
+msgstr "视频通话"
+
+msgid "Voice call"
+msgstr "语音通话"
+
+msgid "%1 joined Telegram"
+msgstr "%1 加入了 Telegram"
+
+msgid "History cleared"
+msgstr "聊天记录已清空"
+
+msgid "Service message"
+msgstr "服务消息"
+
+msgid "Forwarded from %1"
+msgstr "转发自 %1"
+
+msgid "Forwarded"
+msgstr "已转发"
+
+msgid "Saved Messages"
+msgstr "收藏夹（Saved Messages）"
+
+msgid "Deleted account"
+msgstr "已注销的账户"
+
+msgid "That phone number is not valid. Write it with the country code, like +39 333 1234567"
+msgstr "手机号码无效。请带上国家代码，例如 +86 138 00138000"
+
+msgid "Telegram has blocked this number"
+msgstr "该号码已被 Telegram 封禁"
+
+msgid "The code is not right"
+msgstr "验证码不正确"
+
+msgid "The code expired. Go back and ask for a new one"
+msgstr "验证码已过期，请返回并重新获取"
+
+msgid "The password is not right"
+msgstr "密码不正确"
+
+msgid "Too many tries. Telegram asks to wait %1 minutes"
+msgstr "尝试次数过多，Telegram 要求等待 %1 分钟"
+
+msgid "Too many tries. Wait %1 seconds"
+msgstr "尝试次数过多，请等待 %1 秒"
+
+msgid "Telegram refused this app's key (api_id and api_hash)"
+msgstr "Telegram 拒绝了此应用的密钥（api_id 和 api_hash）"
+
+msgid "This device was signed out of the account. Sign in again"
+msgstr "此设备已被退出账户，请重新登录"
+
+msgid "You cannot write in this chat"
+msgstr "你不能在此聊天中发言"
+
+msgid "This message cannot be deleted"
+msgstr "此消息无法删除"
+
+msgid "No connection to Telegram. Check Wi-Fi or data"
+msgstr "无法连接 Telegram，请检查 Wi-Fi 或移动数据"
+
+msgid "You are already in a call"
+msgstr "你已经在通话中"
+
+msgid "Could not start the call"
+msgstr "无法发起通话"
+
+msgid "Calls need the call engine: it comes with the next update"
+msgstr "通话需要通话引擎：将在下次更新中提供"
+
+msgid "This person does not take calls"
+msgstr "对方不接听通话"
+
+msgid "Their Telegram app is too old for calls"
+msgstr "对方的 Telegram 版本过旧，不支持通话"
+
+msgid "The call could not be secured"
+msgstr "无法建立安全加密通话"
+
+msgid "Busy"
+msgstr "忙线中"
+
+msgid "No answer"
+msgstr "无人接听"
+
+msgid "Call ended"
+msgstr "通话结束"
+
+msgid "Missed Telegram call"
+msgstr "未接 Telegram 来电"
+
+msgid "The connection was lost"
+msgstr "连接已断开"
+
+msgid "The call engine stopped"
+msgstr "通话引擎已停止"
+
+msgid "%1 subscribers"
+msgstr "%1 位订阅者"
+
+msgid "%1 members"
+msgstr "%1 位成员"
+
+msgid "Changing the profile photo"
+msgstr "正在更换头像"
+
+msgid "Could not read %1: %2"
+msgstr "无法读取 %1：%2"
+
+msgid "Profile photo changed"
+msgstr "头像已更换"
+
+msgid "This button needs the account password: use the official app"
+msgstr "此按钮需要账户密码：请使用官方应用操作"
+
+msgid "Copied"
+msgstr "已复制"
+
+msgid "This button works only in the official app for now"
+msgstr "此按钮目前仅在官方应用中可用"
+
+msgid "Saving %1"
+msgstr "正在保存 %1"
+
+msgid "Nothing to save in this message"
+msgstr "此消息中没有可保存的内容"
+
+msgid "Could not save it: %1"
+msgstr "保存失败：%1"
+
+msgid "Could not load the voice message"
+msgstr "无法加载语音消息"
+
+msgid "Write at least 4 letters of the @name"
+msgstr "请至少输入 @用户名 的 4 个字符"
+
+msgid "Looking for @%1"
+msgstr "正在查找 @%1"
+
+msgid "Nobody is called @%1 on Telegram"
+msgstr "Telegram 上没有名为 @%1 的用户"
+
+msgid "@%1 cannot be opened"
+msgstr "无法打开 @%1"
+
+msgid "Write your phone number with the country code, like +39 333 1234567"
+msgstr "请带上国家代码输入手机号，例如 +86 138 00138000"
+
+msgid "This number has no Telegram account yet. Make one with the official app first"
+msgstr "该号码尚未注册 Telegram，请先用官方应用注册"
+
+msgid "Sending %1 of %2"
+msgstr "正在发送第 %1 / %2 项"
+
+msgid "Sending"
+msgstr "发送中"
+
+msgid "Could not read the recording: %1"
+msgstr "无法读取录音：%1"
+
+msgid "Forwarded to %1"
+msgstr "已转发给 %1"
+
+msgid "Loading the music"
+msgstr "正在加载音乐"
+
+msgid "Loading the video"
+msgstr "正在加载视频"
+
+msgid "Could not load it"
+msgstr "无法加载"
+
+msgid "Notifications off for this chat"
+msgstr "此聊天已关闭通知"
+
+msgid "Notifications on for this chat"
+msgstr "此聊天已开启通知"
+
+msgid "Unblocked"
+msgstr "已取消拉黑"
+
+msgid "Chat cleared"
+msgstr "聊天记录已清空"
+
+msgid "Sent"
+msgstr "已发送"
+
+msgid "Group"
+msgstr "群组"
+
+msgid "Bot"
+msgstr "机器人"
+
+msgid "your own notes and files"
+msgstr "你自己的笔记和文件"
+
+msgid "Both come from my.telegram.org: a number and a long code"
+msgstr "两者都来自 my.telegram.org：一个数字和一串长代码"
+
+msgid "Could not start: %1"
+msgstr "启动失败：%1"
+
+msgid "You"
+msgstr "你"
+
+msgid "An earlier message"
+msgstr "一条更早的消息"
+
+msgid "Playing is not available here"
+msgstr "此处不支持播放"
+
+msgid "This video cannot be played"
+msgstr "此视频无法播放"
+
+msgid "This file cannot be played"
+msgstr "此文件无法播放"
+
+msgid "%1 files"
+msgstr "%1 个文件"
+
+msgid "Saved in Downloads: %1"
+msgstr "已保存到下载目录：%1"
+
+msgid "Could not play it"
+msgstr "无法播放"
+
+msgid "Network is turned off for Novagram in Settings > Apps"
+msgstr "已在“设置 > 应用”中关闭 Novagram 的联网权限"
+
+msgid "Looking for the message"
+msgstr "正在查找消息"
+
+msgid "That message is no longer here"
+msgstr "该消息已不在此处"
+
+msgid "Choosing a photo is not available here"
+msgstr "此处暂不支持选择照片"
+
+msgid "Pick a JPG or PNG picture"
+msgstr "请选择 JPG 或 PNG 图片"
+
+msgid "Voice messages play in Novagram on Cheip OS"
+msgstr "语音消息可在 Cheip OS 的 Novagram 中播放"
+
+msgid "The microphone recorded nothing"
+msgstr "麦克风没有录到声音"
+
+msgid "Hold the microphone to record, let go to send"
+msgstr "按住麦克风录音，松开发送"
+
+msgid "Wrong username or password"
+msgstr "用户名或密码错误"
+
+msgid "This server needs https://"
+msgstr "此服务器需要 https:// 加密连接"
+
+msgid "No calendars found at this address"
+msgstr "该地址未找到任何日历"
+
+msgid "The server is full"
+msgstr "服务器空间已满"
+
+msgid "No network"
+msgstr "无网络连接"
+
+msgid "The server did not answer"
+msgstr "服务器未响应"
+
+msgid "“%1” could not be changed on the server."
+msgstr "无法在服务器上修改“%1”。"
+
+msgid "“%1” could not be saved to %2. It is kept on this phone."
+msgstr "无法将“%1”保存到 %2，已暂存在本手机上。"
+
+msgid "“%1” could not be moved to %2. It is back in %3."
+msgstr "无法将“%1”移动到 %2，已放回原处 %3。"
+
+msgid "The server does not take “%1” yet. It is kept on this phone and tried again."
+msgstr "服务器暂不支持“%1”，已保留在本手机并将重试。"
+
+msgid "“%1” was deleted on the server."
+msgstr "“%1”已在服务器上删除。"
+
+msgid "The server does not delete “%1” yet. It is tried again."
+msgstr "服务器暂不支持删除“%1”，稍后将重试。"
+
+msgid "Something in this account could not be read"
+msgstr "无法读取此账户中的部分数据"
+
+msgid "The calendar could not be saved on the phone"
+msgstr "无法在手机上保存日历"
+
+msgid "The server lists no calendars for this account"
+msgstr "服务器未列出此账户的任何日历"
+
+msgid "“%1” could not be removed from %2: that calendar is no longer on the server."
+msgstr "无法从 %2 移除“%1”：该日历已不在服务器上。"
+
+msgid "The calendar of “%1” is no longer on the server. The event is kept on this phone."
+msgstr "“%1”的日历已不在服务器上，该日程已保留在本手机。"
+
+msgid "On this phone"
+msgstr "在此手机上"
+
+msgid "%1 of %2 MB"
+msgstr "%1 / %2 MB"
+
+msgid "All day"
+msgstr "全天"
+
+msgid "You're up to date"
+msgstr "已是最新"
+
+msgid "Server unreachable"
+msgstr "无法连接服务器"
+
+msgid "Installed, restart to finish"
+msgstr "已安装，重启后生效"
+
+msgid "Downloading…"
+msgstr "下载中…"
+
+msgid "Install failed, try again"
+msgstr "安装失败，请重试"
+
+msgid "Tap Check to look for updates"
+msgstr "点“检查”查找更新"
+
+msgid "An account's calendar shows only the last 90 days. The event is kept on this phone"
+msgstr "账户日历仅显示最近 90 天，该日程已保留在本手机上"
+
+msgid "This calendar cannot be changed any more. The event is kept on this phone"
+msgstr "此日历已无法更改，日程已保留在本手机上"
+
+msgid "Couldn't take a screenshot"
+msgstr "无法截屏"
+
+msgid "Couldn't save the screenshot"
+msgstr "无法保存截图"
+
+msgid "Charging: Battery Saver off"
+msgstr "正在充电：已关闭省电模式"
+
+msgid "Apps updated. The screen comes back in a moment"
+msgstr "应用已更新，屏幕稍后将恢复显示"
+
+msgid "The screen comes back in a moment with the new size"
+msgstr "屏幕稍后将按新尺寸恢复显示"
+
+msgid "Could not change it"
+msgstr "无法更改此项"
+
+msgid "Android is not part of this system image"
+msgstr "此系统镜像不包含 Android 支持"
+
+msgid "Android is busy, wait a moment"
+msgstr "Android 正忙，请稍候"
+
+msgid "Downloading Android, about 1.1 GB. Follow it in the notifications"
+msgstr "正在下载 Android（约 1.1 GB），请在通知栏查看进度"
+
+msgid "Downloading Android, about 600 MB. Follow it in the notifications"
+msgstr "正在下载 Android（约 600 MB），请在通知栏查看进度"
+
+msgid "Starting Android"
+msgstr "正在启动 Android"
+
+msgid "Three at most: take one off first"
+msgstr "最多三个：请先移走一个"
+
+msgid "Add the app from the Store first"
+msgstr "请先从应用商店添加该应用"
+
+msgid "Give the event a title"
+msgstr "请填写日程标题"
+
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+msgid "Dark theme"
+msgstr "深色主题"
+
+msgid "Flashlight"
+msgstr "手电筒"
+
+msgid "Mobile data"
+msgstr "移动数据"
+
+msgid "Auto-rotate"
+msgstr "自动旋转"
+
+msgid "Airplane mode"
+msgstr "飞行模式"
+
+msgid "Android"
+msgstr "Android"
+
+msgid "Browser"
+msgstr "浏览器"
+
+msgid "Calculator"
+msgstr "计算器"
+
+msgid "Maps"
+msgstr "地图"
+
+msgid "Remote"
+msgstr "遥控器"
+
+msgid "Write the server's address, like cloud.example.org"
+msgstr "输入服务器地址，例如 cloud.example.org"
+
+msgid "Write your email or username"
+msgstr "输入你的邮箱或用户名"
+
+msgid "Write the password"
+msgstr "输入密码"
+
+msgid "This account is already here"
+msgstr "此账户已添加过"
+
+msgid "Calendar is not installed"
+msgstr "未安装“日历”应用"
+
+msgid "Not synced yet"
+msgstr "尚未同步"
+
+msgid "Last sync: %1"
+msgstr "上次同步：%1"
+
+msgid "Its events leave this phone. Nothing is deleted on the server."
+msgstr "其日程将从本手机移除，服务器上的数据不会被删除。"
+
+msgid "1 change made on this phone was not sent yet. It will be lost."
+msgstr "本手机上有 1 项更改尚未上传，将会丢失。"
+
+msgid "%1 changes made on this phone were not sent yet. They will be lost."
+msgstr "本手机上有 %1 项更改尚未上传，将会丢失。"
+
+msgid "Remove %1?"
+msgstr "移除 %1？"
+
+msgid "%1 events were not on the server yet. They are back where they were."
+msgstr "%1 个日程尚未上传至服务器，现已放回原处。"
+
+msgid "“%1” was not moved yet. It is back in %2."
+msgstr "“%1”尚未移动，已放回 %2。"
+
+msgid "“%1” was not on the server yet. It is kept on this phone."
+msgstr "“%1”尚未上传至服务器，已保留在本手机上。"
+
+msgid "The account could not be added. Try again"
+msgstr "无法添加账户，请重试"
+
+msgid "The password could not be saved. The old one is still in use"
+msgstr "无法保存密码，将继续使用旧密码"
+
+msgid "Password changed"
+msgstr "密码已修改"
+
+msgid "The password could not be saved, so the account was not added"
+msgstr "无法保存密码，因此未添加该账户"
+
+msgid "Saved passwords are locked. Lock the phone, unlock it and try again"
+msgstr "已保存的密码处于锁定状态，请锁定手机再解锁后重试"
+
+msgid "Account removed"
+msgstr "账户已移除"
+
+msgid "Its password could not be erased from this phone"
+msgstr "无法从本手机彻底清除其密码"
+
+msgid "Use an app password"
+msgstr "使用应用专用密码"
+
+msgid "Blocked numbers"
+msgstr "已拉黑号码"
+
+msgid "No blocked numbers"
+msgstr "没有已拉黑的号码"
+
+msgid "Blocked. Tap to unblock"
+msgstr "已拉黑，点按取消拉黑"
+
+msgid "of map kept on the phone for when there is no network"
+msgstr "的地图已保存在手机上供无网络时使用"
+
+msgid "Applied the next time the browser opens"
+msgstr "将在下次打开浏览器时生效"
+
+msgid "Applied when the phone starts again"
+msgstr "将在下次开机时生效"
+
+msgid "Saved map deleted"
+msgstr "已删除离线地图"
+
+msgid "Best score reset"
+msgstr "最高分已重置"
+
+msgid "Best height reset"
+msgstr "最高高度已重置"
+
+msgid "Looking for songs"
+msgstr "正在查找歌曲"
+
+msgid "Checking for updates"
+msgstr "正在检查更新"
+
+msgid "Updating with Cheip OS"
+msgstr "正在随 Cheip OS 更新"
+
+msgid "No stations found. Check the connection"
+msgstr "未找到电台，请检查网络连接"
+
+msgid "No podcasts found. Check the connection"
+msgstr "未找到播客，请检查网络连接"
+
+msgid "This podcast has no episodes to play"
+msgstr "此播客暂无可播放的单集"
+
+msgid "Can't play this. The sound system is not ready"
+msgstr "无法播放：音频系统尚未就绪"
+
+msgid "Home and system"
+msgstr "主屏幕与系统"
+
+msgid "Charging now"
+msgstr "正在充电"
+
+msgid "Screen on %1 in the %2 since unplugged"
+msgstr "拔下充电器后屏幕亮屏时间：%1（%2 时段）"
+
+msgid "Removed from bookmarks"
+msgstr "已从书签移除"
+
+msgid "Added to bookmarks"
+msgstr "已添加书签"
+
+msgid "Not updated yet"
+msgstr "尚未更新"
+
+msgid "Updated %1"
+msgstr "已于 %1 更新"
+
+msgid "all day"
+msgstr "全天"
+
+msgid "No title"
+msgstr "无标题"
+
+msgid "and %1 more"
+msgstr "以及另外 %1 项"
+
+msgid "These events are already in your calendar"
+msgstr "这些日程已存在于你的日历中"
+
+msgid "1 event added to your calendar"
+msgstr "已向你的日历添加 1 个日程"
+
+msgid "%1 events added to your calendar"
+msgstr "已向你的日历添加 %1 个日程"
+
+msgid "Network is turned off for Calendar in Settings > Apps"
+msgstr "已在“设置 > 应用”中关闭“日历”的联网权限"
+
+msgid "The site refused this link"
+msgstr "网站拒绝了这个链接"
+
+msgid "This calendar is no longer there"
+msgstr "该日历已不存在"
+
+msgid "The site returned %1"
+msgstr "网站返回错误码 %1"
+
+msgid "Could not reach the site"
+msgstr "无法访问该网站"
+
+msgid "This link is not a calendar (.ics)"
+msgstr "此链接不是日历文件（.ics）"
+
+msgid "This file could not be read"
+msgstr "无法读取此文件"
+
+msgid "No events in this file"
+msgstr "此文件中没有日程"
+
+msgid "Unlock the phone to update your calendars"
+msgstr "请解锁手机以更新你的日历"
+
+msgid "Paste the calendar's link (https:// or webcal://)"
+msgstr "粘贴日历链接（https:// 或 webcal://）"
+
+msgid "Unlock the phone to add a calendar"
+msgstr "请解锁手机以添加日历"
+
+msgid "Calendar removed"
+msgstr "日历已移除"
+
+msgid "Pick an .ics file"
+msgstr "选择 .ics 文件"
+
+msgid "Enter the password again: Settings > Accounts > Change password"
+msgstr "请重新输入密码：设置 > 账户 > 修改密码"
+
+msgid "Calendar is not installed. Get it again from the Store"
+msgstr "未安装“日历”，请从应用商店重新获取"
+
+msgid "“%1” is too old for an account's calendar: only the last %2 days are shown. Nothing was changed."
+msgstr "“%1”早于该账户日历可同步的范围：仅显示最近 %2 天的日程，未做任何更改。"
+
+msgid "“%1” goes to the server. This phone shows it from %2 days before."
+msgstr "“%1”将同步到服务器，本机显示其 %2 天内的日程。"
+
+msgid "This event is no longer there"
+msgstr "此日程已不存在"
+
+msgid "“%1” can no longer be changed on this phone."
+msgstr "“%1”已无法在本手机上更改。"
+
+msgid "“%1” was changed on the server. The server copy is kept."
+msgstr "“%1”已在服务器上被修改，已保留服务器上的版本。"
+
+msgid "This event could not be changed. Update your calendars and try again"
+msgstr "无法更改此日程，请更新日历后重试"
+
+msgid "Event deleted"
+msgstr "日程已删除"
+
+msgid "The camera is turned off for this app in Settings > Apps"
+msgstr "已在“设置 > 应用”中为此应用关闭相机"
+
+msgid "Video recording is not available"
+msgstr "录像功能暂不可用"
+
+msgid "The photo could not be taken"
+msgstr "拍照失败"
+
+msgid "Camera stopped"
+msgstr "相机已停止"
+
+msgid "Open a folder"
+msgstr "打开文件夹"
+
+msgid "Missed"
+msgstr "未接"
+
+msgid "Incoming"
+msgstr "来电"
+
+msgid "Outgoing"
+msgstr "去电"
+
+msgid "Number moved from %1"
+msgstr "携号转网自 %1"
+
+msgid "Import contacts"
+msgstr "导入联系人"
+
+msgid "Saved in Documents: %1"
+msgstr "已保存到文档目录：%1"
+
+msgid "Could not save the file"
+msgstr "无法保存文件"
+
+msgid "Modem not available, message not sent"
+msgstr "基带不可用，短信未发送"
+
+msgid "Sending failed"
+msgstr "发送失败"
+
+msgid "Message copied"
+msgstr "已复制消息"
+
+msgid "Messages copied"
+msgstr "已复制多条消息"
+
+msgid "No contacts in this file"
+msgstr "此文件中没有联系人"
+
+msgid "Contacts in this file: %1"
+msgstr "此文件中包含联系人：%1"
+
+msgid "Contacts added: %1"
+msgstr "新增联系人：%1"
+
+msgid "Contacts added: %1, already there: %2"
+msgstr "新增联系人：%1，已存在：%2"
+
+msgid "No contacts to export"
+msgstr "没有可导出的联系人"
+
+msgid "Number blocked"
+msgstr "已拉黑号码"
+
+msgid "Number unblocked"
+msgstr "已取消拉黑号码"
+
+msgid "SIM unlocked"
+msgstr "SIM 卡已解锁"
+
+msgid "Up to 3 apps: remove one first"
+msgstr "最多 3 个应用：请先移除一个"
+
+msgid "Detox on. To leave, hold the button at the bottom"
+msgstr "极简模式已开启。如需退出，请长按底部按钮"
+
+msgid "That name can't be used"
+msgstr "该名称不可用"
+
+msgid "Write at least one address in To"
+msgstr "请在收件人栏至少填写一个地址"
+
+msgid "Write a subject or some text first"
+msgstr "请先填写主题或正文"
+
+msgid "Draft kept: tap Write to go on"
+msgstr "草稿已保留：点“写邮件”继续编辑"
+
+msgid "Send photos and files"
+msgstr "发送照片和文件"
+
+msgid "The microphone is off for Novagram in Settings > Apps"
+msgstr "已在“设置 > 应用”中关闭 Novagram 的麦克风权限"
+
+msgid "Sound is not available"
+msgstr "声音不可用"
+
+msgid "The microphone could not start"
+msgstr "无法启动麦克风"
+
+msgid "No networks found"
+msgstr "未找到网络"
+
+msgid "%1 networks"
+msgstr "%1 个网络"
+
+msgid "%1 now, top %2"
+msgstr "当前 %1°C，最高 %2°C"
+
+msgid "%1 now"
+msgstr "当前 %1°C"
+
+msgid "%1 of %2 on"
+msgstr "%1 / %2 已开启"
+
+msgid "Cheip OS is made with people who port it to their phones, build apps, translate and test. Thank you!"
+msgstr "Cheip OS 由众多移植者、应用开发者、翻译者和测试者共同打造，感谢大家的付出！"
+
+msgid "The Network permission is off for Calendar in Settings > Apps"
+msgstr "已在“设置 > 应用”中关闭“日历”的网络权限"
+
+msgid "Off, on %1"
+msgstr "关闭，将于 %1 开启"
+
+msgid "Wi-Fi on"
+msgstr "Wi-Fi 已开启"
+
+msgid "Restart the Wi-Fi chip"
+msgstr "重启 Wi-Fi 芯片"
+
+msgid "It is not answering: no networks can be found"
+msgstr "Wi-Fi 芯片无响应：找不到任何网络"
+
+msgid "Use data over the mobile network"
+msgstr "使用移动网络数据上网"
+
+msgid "Needs a modem driver"
+msgstr "需要调制解调器（基带）驱动支持"
+
+msgid "Turns off all radios"
+msgstr "关闭所有无线通信模块"
+
+msgid "Hotspot"
+msgstr "个人热点"
+
+msgid "Needs mobile data and tethering support"
+msgstr "需要移动数据和网络共享支持"
+
+msgid "SIM"
+msgstr "SIM 卡"
+
+msgid "Carrier"
+msgstr "运营商"
+
+msgid "No SIM card found"
+msgstr "未检测到 SIM 卡"
+
+msgid "Signal"
+msgstr "信号"
+
+msgid "No signal"
+msgstr "无信号"
+
+msgid "Headphones, speakers and cars"
+msgstr "耳机、音箱与车载设备"
+
+msgid "Paired devices"
+msgstr "已配对设备"
+
+msgid "No paired devices"
+msgstr "没有已配对的设备"
+
+msgid "Forget a device"
+msgstr "取消配对设备"
+
+msgid "Available devices"
+msgstr "可用设备"
+
+msgid "Searching…"
+msgstr "搜索中…"
+
+msgid "Pair new device"
+msgstr "配对新设备"
+
+msgid "Put the device in pairing mode first"
+msgstr "请先将目标设备置于配对模式"
+
+msgid "USB"
+msgstr "USB"
+
+msgid "File transfer"
+msgstr "文件传输"
+
+msgid "Your folders on the computer, over the cable"
+msgstr "通过数据线将手机文件夹显示在电脑上"
+
+msgid "Recently opened"
+msgstr "最近打开"
+
+msgid "Android app"
+msgstr "Android 应用"
+
+msgid "System app"
+msgstr "系统应用"
+
+msgid "No apps opened yet"
+msgstr "还没有打开过应用"
+
+msgid "See all %1 apps"
+msgstr "查看全部 %1 个应用"
+
+msgid "Waydroid layer"
+msgstr "Waydroid 容器层"
+
+msgid "System app  ·  version %1"
+msgstr "系统应用 · 版本 %1"
+
+msgid "Silences calls and alerts"
+msgstr "静音来电和提醒"
+
+msgid "Notification light"
+msgstr "通知指示灯"
+
+msgid "Blinks with the screen off when something new is there"
+msgstr "息屏有新消息时闪烁提醒"
+
+msgid "3-button or gesture navigation"
+msgstr "三键导航或手势导航"
+
+msgid "Makes everything on the screen smaller or larger"
+msgstr "整体缩小或放大屏幕显示内容"
+
+msgid "Turn the screen off after a while"
+msgstr "过一段时间后自动关闭屏幕"
+
+msgid "Dynamic, 30 or 60 fps (more on faster screens)"
+msgstr "动态帧率、30 或 60 fps（高刷屏支持更高）"
+
+msgid "Use Night Light"
+msgstr "开启护眼模式"
+
+msgid "Tints the screen amber, easier on the eyes at night"
+msgstr "将屏幕调暖，夜间观看眼睛更舒适"
+
+msgid "Intensity"
+msgstr "强度"
+
+msgid "Schedule"
+msgstr "定时计划"
+
+msgid "Turn on by itself"
+msgstr "自动开启"
+
+msgid "Sunset and sunrise where the Weather app shows you"
+msgstr "按“天气”应用所在位置的日落和日出时间"
+
+msgid "Instant transitions, smoother on this phone"
+msgstr "即时过渡响应，让这台手机操作更流畅"
+
+msgid "Device unlock"
+msgstr "设备解锁方式"
+
+msgid "Lock screen"
+msgstr "锁屏界面"
+
+msgid "Saved passwords"
+msgstr "已保存的密码"
+
+msgid "Kept encrypted, but with no PIN or pattern anyone holding the unlocked storage can open them. Set a screen lock to protect them"
+msgstr "虽已加密，但若未设 PIN 或图案密码，持有已解锁存储的人仍可读取。设置锁屏密码可保护它们"
+
+msgid "Encrypted, opened only by your PIN or pattern after a restart"
+msgstr "已加密，重启后须凭你的 PIN 或图案密码才能解密"
+
+msgid "Privacy"
+msgstr "隐私保护"
+
+msgid "No account, no ads, no tracking: nothing about you leaves the phone"
+msgstr "无账号、无广告、无追踪：关于你的数据不会离开手机"
+
+msgid "Screen lock"
+msgstr "锁屏密码"
+
+msgid "Swipe"
+msgstr "滑动解锁"
+
+msgid "PIN"
+msgstr "PIN 码"
+
+msgid "Pattern"
+msgstr "图案密码"
+
+msgid "Left shortcut"
+msgstr "左侧快捷方式"
+
+msgid "Right shortcut"
+msgstr "右侧快捷方式"
+
+msgid "On the lock screen"
+msgstr "锁屏界面快捷方式"
+
+msgid "Calendars on Fastmail, iCloud, Nextcloud and other servers with CalDAV. Their events show in the Calendar app"
+msgstr "来自 Fastmail、iCloud、Nextcloud 等支持 CalDAV 服务器的日历，日程会显示在“日历”应用中"
+
+msgid "This account is no longer there"
+msgstr "此账户已不存在"
+
+msgid "Username"
+msgstr "用户名"
+
+msgid "Server"
+msgstr "服务器"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Sync now"
+msgstr "立即同步"
+
+msgid "Calendars"
+msgstr "日历列表"
+
+msgid "Account"
+msgstr "账户"
+
+msgid "Remove account"
+msgstr "移除账户"
+
+msgid "Its events leave this phone"
+msgstr "其日程将从本手机移除"
+
+msgid "Use location"
+msgstr "使用位置信息"
+
+msgid "GPS of the modem"
+msgstr "基带模组 GPS"
+
+msgid "Works once the modem starts"
+msgstr "基带启动后生效"
+
+msgid "Weather finds places by name, without location"
+msgstr "“天气”可按城市名称查找地点，无需开启定位"
+
+msgid "Languages"
+msgstr "语言"
+
+msgid "Press power twice"
+msgstr "双击电源键"
+
+msgid "Vibration, key popup"
+msgstr "振动与按键预览"
+
+msgid "Date & time"
+msgstr "日期与时间"
+
+msgid "RAM swap: %1"
+msgstr "内存交换分区（zRAM）：%1"
+
+msgid "More apps stay open: memory they are not using is compressed in RAM. Fast, nothing written to storage"
+msgstr "让更多应用保持后台：未使用的内存会在内存中压缩存放，速度快且不写入闪存"
+
+msgid "RAM"
+msgstr "运行内存（RAM）"
+
+msgid "%1 of %2 MB in use"
+msgstr "已使用 %1 / %2 MB"
+
+msgid "RAM swap now"
+msgstr "当前交换内存"
+
+msgid " (%1 MB compressed in RAM + %2 MB on storage)"
+msgstr "（内存压缩 %1 MB + 存储交换 %2 MB）"
+
+msgid " (compressed in RAM)"
+msgstr "（内存中压缩）"
+
+msgid "Not running: move the slider to start it"
+msgstr "未运行：拖动滑块以启动"
+
+msgid "Performance"
+msgstr "性能"
+
+msgid "slower graphics, until you turn it off"
+msgstr "图形效果降低，直到你手动关闭"
+
+msgid "CPU top speed: %1"
+msgstr "CPU 最高频率：%1"
+
+msgid " (overclock)"
+msgstr "（超频）"
+
+msgid "Overclock"
+msgstr "超频"
+
+msgid "Turned off: the phone restarted while testing it"
+msgstr "已自动关闭：测试超频时手机发生了重启"
+
+msgid "Faster top speeds for this processor. Warmer, more battery; turns itself off after a crash"
+msgstr "提高此处理器的最高频率。温度与耗电更高；一旦崩溃会自动关闭"
+
+msgid "Not available on this processor"
+msgstr "此处理器不支持该功能"
+
+msgid "Processor"
+msgstr "处理器"
+
+msgid "Cores"
+msgstr "核心"
+
+msgid "Graphics"
+msgstr "图形处理器"
+
+msgid "Graphics overclock"
+msgstr "图形超频"
+
+msgid "Not safe on this phone yet: it could stop it from starting"
+msgstr "此手机上尚不安全：可能导致无法开机"
+
+msgid "Not available on this phone yet"
+msgstr "此手机暂不支持"
+
+msgid "Deep sleep"
+msgstr "深度休眠"
+
+msgid "On: the processor rests between tasks (%1)"
+msgstr "开启：处理器在任务间隙休息（%1）"
+
+msgid "Sleep with the screen off"
+msgstr "熄屏时进入休眠"
+
+msgid "Much longer battery. Messages and notifications arrive when the phone wakes up"
+msgstr "大幅延长续航。消息和通知将在手机唤醒时送达"
+
+msgid "Reset options"
+msgstr "重置选项"
+
+msgid "Developer options"
+msgstr "开发者选项"
+
+msgid "Frame rate, test updates"
+msgstr "帧率、测试版更新"
+
+msgid "Restart into Windows Phone"
+msgstr "重启进入 Windows Phone"
+
+msgid "Tap again to restart now"
+msgstr "再点一次立即重启"
+
+msgid "Windows starts first after this"
+msgstr "下次开机将先进入 Windows"
+
+msgid "Quick actions"
+msgstr "快捷操作"
+
+msgid "Opens: %1"
+msgstr "打开：%1"
+
+msgid "Set time automatically"
+msgstr "自动设置时间"
+
+msgid "From the internet, when there is a connection"
+msgstr "联网时从网络同步时间"
+
+msgid "Set date and time"
+msgstr "手动设置日期和时间"
+
+msgid "Use 24-hour format"
+msgstr "使用 24 小时制"
+
+msgid "Reset Wi-Fi, mobile & Bluetooth"
+msgstr "重置 Wi-Fi、移动网络与蓝牙"
+
+msgid "Forget saved networks and paired devices"
+msgstr "忘记已保存的 Wi-Fi 网络与已配对设备"
+
+msgid "Reset app preferences"
+msgstr "重置应用偏好设置"
+
+msgid "Settings go back to their defaults, some after a restart. The screen lock stays"
+msgstr "设置恢复为默认值（部分在重启后生效），锁屏密码保留"
+
+msgid "Tap again to erase notes, messages, calls, contacts, alarms, events and calendar accounts"
+msgstr "再点一次以清除笔记、短信、通话、联系人、闹钟、日程和日历账户"
+
+msgid "Notes, messages, contacts, alarms, events, calendar accounts"
+msgstr "笔记、短信、联系人、闹钟、日程、日历账户"
+
+msgid "Show frame rate"
+msgstr "显示帧率"
+
+msgid "Frames per second and renderer, in a corner"
+msgstr "在角落显示每秒帧数和渲染器类型"
+
+msgid "Test updates"
+msgstr "测试版更新"
+
+msgid "New builds first, may have bugs"
+msgstr "优先获取新版本，可能包含缺陷"
+
+msgid "USB repair access"
+msgstr "USB 维修授权"
+
+msgid "Lets the Cheip OS developer connect over the USB cable with his key, to fix this phone. From the next start"
+msgstr "允许 Cheip OS 开发者用他的密钥通过 USB 线连接维修此手机，下次启动生效"
+
+msgid "This device"
+msgstr "本设备"
+
+msgid "Device name"
+msgstr "设备名称"
+
+msgid "Model"
+msgstr "型号"
+
+msgid "%1 cores, up to %2"
+msgstr "%1 核心，最高 %2"
+
+msgid "%1 cores"
+msgstr "%1 核心"
+
+msgid "Screen"
+msgstr "屏幕"
+
+msgid "Software"
+msgstr "软件信息"
+
+msgid "Cheip OS version"
+msgstr "Cheip OS 版本"
+
+msgid "Kernel"
+msgstr "内核版本"
+
+msgid "Build number"
+msgstr "构建编号"
+
+msgid "1 app"
+msgstr "1 个应用"
+
+msgid "%1 apps"
+msgstr "%1 个应用"
+
+msgid "%1, the largest is %2 (%3)"
+msgstr "共 %1，最大的一项是 %2（%3）"
+
+msgid "Pictures, camera and videos"
+msgstr "图片、拍照与视频"
+
+msgid "Songs and recordings"
+msgstr "歌曲与录音"
+
+msgid "Documents and other files"
+msgstr "文档及其他文件"
+
+msgid "The Downloads folder"
+msgstr "下载文件夹中的文件"
+
+msgid "The Android system images"
+msgstr "Android 系统镜像"
+
+msgid "Cheip OS, caches and app settings"
+msgstr "Cheip OS 系统、缓存与应用设置"
+
+msgid "6 apps, the largest is WhatsApp (412.0 MB)"
+msgstr "6 个应用，最大的是 WhatsApp（412.0 MB）"
+
+msgid "Foot, Mousepad"
+msgstr "脚部挂件"
+
+msgid "%1 free"
+msgstr "剩余 %1"
+
+msgid "Start Android (open any Android app) to see and change what this app may use"
+msgstr "请先启动 Android（打开任意 Android 应用）以查看和修改此应用的权限"
+
+msgid "Reading from Android…"
+msgstr "正在从 Android 读取…"
+
+msgid "Android did not answer. Open the app once and come back"
+msgstr "Android 未响应，请先打开一次该应用再回来"
+
+msgid "Wi-Fi did not come back: restart the phone"
+msgstr "Wi-Fi 未能恢复：请重启手机"
+
+msgid "Screen lock: swipe"
+msgstr "锁屏方式：滑动"
+
+msgid "Android did not change it"
+msgstr "Android 未执行更改"
+
+msgid "Letters and numbers only"
+msgstr "仅限字母和数字"
+
+msgid "Developer options are already on"
+msgstr "开发者选项已开启"
+
+msgid "Developer options are on, in Settings > System"
+msgstr "开发者选项已开启，位于“设置 > 系统”"
+
+msgid "Saved Wi-Fi networks and paired devices forgotten"
+msgstr "已忘记已保存的 Wi-Fi 网络与已配对设备"
+
+msgid "App preferences reset, some apply after a restart"
+msgstr "应用偏好已重置，部分将在重启后生效"
+
+msgid "All data erased"
+msgstr "所有数据已清除"
+
+msgid "Cheip phone"
+msgstr "Cheip 手机"
+
+msgid "Security & privacy"
+msgstr "安全与隐私"
+
+msgid "This app did not take it. The text is copied: paste it there"
+msgstr "应用未接受该内容。文本已复制，请手动粘贴过去"
+
+msgid "No connection to the weather service. Showing the last forecast"
+msgstr "无法连接天气服务，正在显示上次预报"
+
+msgid "No GPS signal yet. Try outside or near a window, then tap again"
+msgstr "暂无 GPS 信号，请到室外或窗边后再点一次"
+
+msgid "Sesto Calende"
+msgstr "塞斯托卡伦德"
+
+msgid "Mostly sunny"
+msgstr "大部晴朗"
+
+msgid "%1 of %2 cores, up to %3"
+msgstr "已启用 %1 / %2 个核心，最高 %3"
+
+msgid "restart the phone"
+msgstr "重启手机"
+
+msgid "headphones and a phone number"
+msgstr "耳机与手机号"
+
+msgid "This phone has a 32-bit processor"
+msgstr "此手机配备 32 位处理器"

@@ -60,7 +60,7 @@ export component NotifCard inherits Rectangle {
         border-top-right-radius: root.first || abs(root.dx) > 2px ? 24px : 6px;
         border-bottom-left-radius: root.last || abs(root.dx) > 2px ? 24px : 6px;
         border-bottom-right-radius: root.last || abs(root.dx) > 2px ? 24px : 6px;
-        animate border-top-left-radius, border-top-right-radius, border-bottom-left-radius, border-bottom-right-radius { duration: 240ms; easing: Theme.ease; }
+        animate border-top-left-radius, border-top-right-radius, border-bottom-left-radius, border-bottom-right-radius { duration: 120ms; easing: Theme.ease; }
         background: nt.pressed && abs(root.dx) < 6px ? Theme.container-highest : Theme.container-high;
         animate background { duration: Theme.fast; }
         nt := TouchArea {
@@ -105,7 +105,7 @@ export component NotifCard inherits Rectangle {
         }
         Rectangle {
             x: 66px; y: 38px; width: root.tw; height: root.body-h; clip: true;
-            animate height { duration: 300ms; easing: cubic-bezier(0.2, 0.9, 0.1, 1.0); }
+            animate height { duration: 120ms; easing: cubic-bezier(0.2, 0.9, 0.1, 1.0); }
             Text {
                 x: 0; y: 0; width: parent.width; height: root.expanded ? full.preferred-height : 38px;
                 text: root.item.text; color: Theme.on-surface-variant; font-family: Theme.body; font-size: 14px;
@@ -118,7 +118,7 @@ export component NotifCard inherits Rectangle {
             Rectangle {
                 x: 0; height: parent.height; border-radius: 2px; background: Theme.primary;
                 width: parent.width * max(0.04, min(1, root.item.progress));
-                animate width { duration: 300ms; easing: Theme.ease; }
+                animate width { duration: 120ms; easing: Theme.ease; }
             }
         }
         // the arrow: expand or collapse (only when there is more to see)
@@ -202,7 +202,7 @@ export component MediaCard inherits Rectangle {
     }
     Rectangle {
         x: root.width - (Audio.live ? 60px : 104px); y: 54px; width: 48px; height: 44px; border-radius: pp.pressed ? 14px : 22px; background: Theme.primary;
-        animate border-radius { duration: 200ms; easing: spring(0.4); }
+        animate border-radius { duration: 120ms; easing: ease-out; }
         Icon { d: Audio.playing ? Icons.pause-f : Icons.play-f; size: 24px; tint: Theme.on-primary; }
     }
     if !Audio.live: Rectangle {
@@ -238,7 +238,7 @@ component LockKey inherits Rectangle {
     Rectangle {
         width: kt.pressed ? 64px : 56px; height: self.width; border-radius: self.width / 2;
         background: root.id == "torcia" && Sys.torch-on ? Theme.primary : #00000055;
-        animate width { duration: 300ms; easing: spring(0.35); }
+        animate width { duration: 120ms; easing: ease-out; }
         Icon { d: root.g; size: 24px; tint: root.id == "torcia" && Sys.torch-on ? Theme.on-primary : #ffffff; }
     }
     kt := TouchArea {
@@ -320,7 +320,7 @@ export component LockAuth inherits Rectangle {
             visible: !(k == "OK" && parent.no-ok);
             x: mod(i, 3) * 84px + 6px; y: floor(i / 3) * 76px + 4px; width: 72px; height: 68px; border-radius: kk.pressed ? 22px : 34px;
             background: kk.pressed ? root.ink.with-alpha(0.25) : k == "OK" ? Theme.primary : root.ink.with-alpha(0.1);
-            animate background, border-radius { duration: 140ms; }
+            animate background, border-radius { duration: 120ms; }
             if k != "<" && k != "OK": Text { text: k; color: root.ink; font-family: Theme.display; font-size: 28px; }
             if k == "OK": Icon { d: Icons.check; size: 26px; tint: Theme.on-primary; }
             if k == "<": Icon { d: Icons.backspace; size: 24px; tint: root.ink; }
@@ -352,7 +352,7 @@ export component LockAuth inherits Rectangle {
             y: floor(d / 3) * root.dot-gap + root.dot-gap / 2 - self.height / 2;
             width: self.on ? 24px : 14px; height: self.width; border-radius: self.width / 2;
             background: root.wrong ? Theme.error : self.on ? Theme.primary : root.ink.with-alpha(0.6);
-            animate width { duration: 180ms; easing: spring(0.4); }
+            animate width { duration: 120ms; easing: ease-out; }
         }
         TouchArea {
             pointer-event(ev) => {
@@ -516,7 +516,7 @@ export component LockScreen inherits Rectangle {
                 width: i < 5 ? 44px : 0px; visible: i < 5;
                 border-radius: 22px;
                 background: root.peek == i ? Theme.primary : #00000055;
-                animate background { duration: 160ms; }
+                animate background { duration: 120ms; }
                 transform-scale: ni.pressed ? 0.9 : 1;
                 animate transform-scale { duration: 120ms; }
                 Icon { d: g; size: 22px; tint: root.peek == i ? Theme.on-primary : #ffffff; }
@@ -789,15 +789,15 @@ component WidgetTile inherits Rectangle {
     if root.bar: Rectangle {
         x: 14px; y: parent.height - (root.has-sub || root.height < 84px ? 10px : 24px); width: parent.width - 28px; height: root.has-sub || root.height < 84px ? 5px : 10px; border-radius: self.height / 2;
         background: root.tone == 3 ? Theme.secondary-container : root.ink.with-alpha(0.16); clip: true;
-        if root.kind != "ram": Rectangle { x: 0; width: parent.width * max(0, min(1, root.frac)); border-radius: 5px; background: root.warn ? Theme.error : root.accent; animate width { duration: 400ms; easing: Theme.ease; } }
+        if root.kind != "ram": Rectangle { x: 0; width: parent.width * max(0, min(1, root.frac)); border-radius: 5px; background: root.warn ? Theme.error : root.accent; animate width { duration: 120ms; easing: Theme.ease; } }
         // memory: system, Android and swap side by side
         if root.kind == "ram": Rectangle {
             property <int> all: max(1, Sys.mem-total + Sys.swap-total);
             property <length> a: parent.width * max(0, Sys.mem-used - Sys.mem-android) / self.all;
             property <length> b: parent.width * min(Sys.mem-android, Sys.mem-used) / self.all;
-            Rectangle { x: 0; width: parent.a; background: Theme.primary; animate width { duration: 400ms; easing: Theme.ease; } }
-            Rectangle { x: parent.a; width: parent.b; background: Theme.tertiary; animate x, width { duration: 400ms; easing: Theme.ease; } }
-            Rectangle { x: parent.a + parent.b; width: Sys.swap-used > 0 ? max(4px, parent.width * Sys.swap-used / parent.all) : 0px; background: Theme.tertiary; animate x, width { duration: 400ms; easing: Theme.ease; } }
+            Rectangle { x: 0; width: parent.a; background: Theme.primary; animate width { duration: 120ms; easing: Theme.ease; } }
+            Rectangle { x: parent.a; width: parent.b; background: Theme.tertiary; animate x, width { duration: 120ms; easing: Theme.ease; } }
+            Rectangle { x: parent.a + parent.b; width: Sys.swap-used > 0 ? max(4px, parent.width * Sys.swap-used / parent.all) : 0px; background: Theme.tertiary; animate x, width { duration: 120ms; easing: Theme.ease; } }
         }
     }
 }
@@ -1037,7 +1037,7 @@ export component HomeScreen inherits Rectangle {
         alignment: center; spacing: 10px;
         opacity: Shell.edit-mode ? 1 : 0;
         visible: self.opacity > 0.01;
-        animate opacity, y { duration: 420ms; easing: spring(0.35); }
+        animate opacity, y { duration: 120ms; easing: ease-out; }
         Rectangle {
             // both buttons share the width on a narrow screen
             width: min(150px, (root.width - 58px) * 0.58); border-radius: 24px;
@@ -1117,14 +1117,14 @@ export component HomeScreen inherits Rectangle {
             x: root.slot-ax(slot);
             y: root.slot-y(slot);
             width: root.icon; height: root.icon;
-            animate x, y { duration: 380ms; easing: spring(0.3); }
+            animate x, y { duration: 120ms; easing: ease-out; }
             // No fade or scale of each icon when an app opens or closes: one
             // offscreen layer per icon and labels rasterized again at every
             // scale made open and close run at about 5 fps (0.4.93)
             opacity: i == root.drag-index ? 0 : 1;
             // the icon about to take the dropped app grows, a folder outline behind
             transform-scale: i == root.merge-index ? 1.16 : 1;
-            animate transform-scale { duration: 260ms; easing: ease-out-back; }
+            animate transform-scale { duration: 120ms; easing: ease-out-back; }
             if i == root.merge-index: Rectangle {
                 x: -8px; y: -8px; width: root.icon + 16px; height: root.icon + 16px;
                 border-radius: Style.icon-shape == 0 ? self.width / 2 : self.width * 0.32;
@@ -1316,7 +1316,7 @@ export component HomeScreen inherits Rectangle {
             x: root.wp * root.gw + root.pan; y: 6px + root.wrise; width: root.gw; height: root.hrows * root.row-step - 12px;
             transform-rotation: Shell.edit-mode && !Shell.widget-picker && !Sys.hero-sheet ? sin((animation-tick() / 1ms) * 0.012rad) * 0.6deg : 0deg;
             transform-scale: root.wblock ? 1.04 : ht.pressed && !Shell.edit-mode ? 0.97 : 1;
-            animate transform-scale { duration: 140ms; easing: Theme.ease; }
+            animate transform-scale { duration: 120ms; easing: Theme.ease; }
             hw := HeroWidget { width: parent.width; height: parent.height; }
             ht := TouchArea {
                 property <bool> long: false;
@@ -1369,10 +1369,10 @@ export component HomeScreen inherits Rectangle {
                 z: self.held ? 10 : 0;
                 width: root.wtile-w; height: root.wtile-h;
                 // the held widget follows the finger at once, the others glide
-                animate x, y { duration: self.held ? 0ms : 380ms; easing: spring(0.3); }
+                animate x, y { duration: self.held ? 0ms : 380ms; easing: ease-out; }
                 transform-rotation: Shell.edit-mode && !Shell.widget-picker && root.wdrag < 0 ? sin((animation-tick() / 1ms + i * 131) * 0.012rad) * 1.2deg : 0deg;
                 transform-scale: i == root.wdrag ? 1.06 : wt.pressed && !Shell.edit-mode ? 0.96 : 1;
-                animate transform-scale { duration: 160ms; easing: Theme.ease; }
+                animate transform-scale { duration: 120ms; easing: Theme.ease; }
                 wtile := WidgetTile { width: parent.width; height: parent.height; kind: w; }
                 wt := TouchArea {
                     property <bool> long: false;
@@ -1497,11 +1497,11 @@ export component HomeScreen inherits Rectangle {
         // still closing over it, the lag seen on the Adreno 305)
         property <length> rise: root.hop ? 18px : 0px;
         animate rise { duration: root.hop ? 0ms : 320ms; easing: Theme.decel; }
-        animate width { duration: 420ms; easing: spring(0.32); }
+        animate width { duration: 120ms; easing: ease-out; }
         // edit mode: the edit buttons stand in its place
         opacity: root.dn > 0 && !Shell.edit-mode ? 1 : 0;
         visible: self.opacity > 0.01;
-        animate opacity { duration: 200ms; }
+        animate opacity { duration: 120ms; }
         y: root.dock-y + self.rise; height: root.dock-h;
         border-radius: root.dock-h / 2;
         background: Theme.dark ? Theme.surface.with-alpha(0.55) : Theme.surface-bright.with-alpha(0.6);
@@ -1512,10 +1512,10 @@ export component HomeScreen inherits Rectangle {
             property <bool> dragging: root.dock-drag == i;
             property <int> slot: root.dock-slot(i);
             x: self.dragging ? root.dock-drag-x - root.dicon / 2 : (dock.width - root.dn * root.dock-cw) / 2 + self.slot * root.dock-cw + (root.dock-cw - root.dicon) / 2;
-            animate x { duration: self.dragging ? 0ms : 320ms; easing: spring(0.32); }
+            animate x { duration: self.dragging ? 0ms : 320ms; easing: ease-out; }
             z: self.dragging ? 5 : 0;
             transform-scale: self.dragging ? 1.15 : 1;
-            animate transform-scale { duration: 200ms; easing: spring(0.4); }
+            animate transform-scale { duration: 120ms; easing: ease-out; }
             y: (root.dock-h - root.dicon) / 2 - 2px;
             width: root.dicon; height: root.dicon;
             AppIcon { app: a; size: root.dicon; interactive: false; pressed: dt.pressed && !dt.long; }
@@ -1524,7 +1524,7 @@ export component HomeScreen inherits Rectangle {
                 x: (root.dicon - self.width) / 2; y: root.dicon + 5px; height: 3px; border-radius: 1.5px;
                 width: a.running ? 16px : 0px; opacity: a.running ? 1 : 0;
                 background: Theme.primary;
-                animate width, opacity { duration: 300ms; easing: Theme.ease; }
+                animate width, opacity { duration: 120ms; easing: Theme.ease; }
             }
             dt := TouchArea {
                 property <bool> long: false;
@@ -1808,7 +1808,7 @@ export component HomeScreen inherits Rectangle {
         transform-scale: root.menu-index >= 0 ? 1 : 0.8;
         transform-origin: { x: self.width / 2, y: root.menu-anchor-y > root.menu-y ? self.height : 0px };
         animate opacity { duration: 120ms; }
-        animate transform-scale { duration: 420ms; easing: spring(0.35); }
+        animate transform-scale { duration: 120ms; easing: ease-out; }
         Rectangle {
             clip: true; border-radius: 24px;
             VerticalLayout {
@@ -1856,7 +1856,7 @@ export component HomeScreen inherits Rectangle {
     Rectangle {
         z: 32;
         background: #000000.with-alpha(root.asking ? 0.45 : 0);
-        animate background { duration: 200ms; }
+        animate background { duration: 120ms; }
         visible: root.asking || self.background.alpha > 0.01;
         TouchArea { clicked => { root.asking = false; } }
     }
@@ -1867,8 +1867,8 @@ export component HomeScreen inherits Rectangle {
         border-radius: 28px; background: Theme.container-high;
         opacity: root.asking ? 1 : 0; visible: self.opacity > 0.01;
         transform-scale: root.asking ? 1 : 0.9;
-        animate opacity { duration: 160ms; }
-        animate transform-scale { duration: 380ms; easing: spring(0.35); }
+        animate opacity { duration: 120ms; }
+        animate transform-scale { duration: 120ms; easing: ease-out; }
         TouchArea { }
         AppIcon { x: (parent.width - 56px) / 2; y: 22px; app: root.ask-app; size: 56px; interactive: false; }
         Text { x: 20px; y: 90px; width: parent.width - 40px; text: @tr("Uninstall ") + root.ask-app.name + "?"; color: Theme.on-surface; font-family: Theme.display; font-size: 22px; font-weight: 500; horizontal-alignment: center; overflow: elide; }
@@ -2034,8 +2034,8 @@ component QsTile inherits Rectangle {
     callback clicked();
     border-radius: ta.pressed ? 18px : (root.on && root.wide < 0.5 ? 20px : self.height / 2);
     background: root.on ? Theme.primary : Theme.container-high;
-    animate background { duration: 240ms; }
-    animate border-radius { duration: 360ms; easing: spring(0.3); }
+    animate background { duration: 120ms; }
+    animate border-radius { duration: 120ms; easing: ease-out; }
     accessible-role: button;
     accessible-label: root.label;
     property <length> ic: min(44px, root.height - 12px);
@@ -2103,7 +2103,7 @@ component QsEditor inherits Rectangle {
             y: 8px; height: 56px; border-radius: 20px;
             background: t.on ? Theme.primary : Theme.container-high;
             transform-scale: cell.lifted ? 1.1 : 1;
-            animate transform-scale { duration: 160ms; }
+            animate transform-scale { duration: 120ms; }
             drop-shadow-blur: cell.lifted ? 14px : 0px; drop-shadow-color: #00000060;
             Icon { d: t.glyph; size: 24px; tint: t.on ? Theme.on-primary : Theme.on-surface-variant; }
             mv := TouchArea {
@@ -2426,7 +2426,7 @@ export component ControlsPanel inherits Rectangle {
                     background: Theme.primary.with-alpha(0.2);
                     Rectangle {
                         x: 0; width: parent.width * max(0.03, Sys.update-progress); border-radius: 2px; background: Theme.primary;
-                        animate width { duration: 250ms; }
+                        animate width { duration: 120ms; }
                     }
                 }
             }
@@ -2468,10 +2468,10 @@ component RecentCard inherits Rectangle {
         animate x, y { duration: root.swiping ? 0ms : 300ms; easing: cubic-bezier(0.2, 0.9, 0.1, 1); }
         width: root.width; height: root.height;
         opacity: root.gone ? 0 : 1 - min(0.8, max(0px, root.swipe) / ((root.up ? root.height : root.width) * 1.1));
-        animate opacity { duration: 260ms; }
+        animate opacity { duration: 120ms; }
         transform-rotation: root.up ? 0deg : max(0px, self.x) / root.width * 6deg;
         transform-scale: root.pressed && !root.swiping ? 0.97 : 1;
-        animate transform-scale { duration: 140ms; easing: Theme.ease; }
+        animate transform-scale { duration: 120ms; easing: Theme.ease; }
         // label above the card: icon and name
         HorizontalLayout {
             y: 0; height: 32px; padding-left: 4px; spacing: 8px;
@@ -2732,12 +2732,12 @@ export component SwitcherScreen inherits Rectangle {
         property <int> sysmb: max(0, Sys.mem-used - self.andr);
         property <float> frac: min(1, (Sys.mem-used + Sys.swap-used) / self.all);
         property <color> tone: self.frac > 0.90 ? #ff6b5e : self.frac > 0.70 ? #f9c74f : Theme.primary;
-        animate tone { duration: 400ms; }
+        animate tone { duration: 120ms; }
         Text {
             x: 2px; y: 0; height: 16px;
             text: Shell.mem-freed > 0 ? Shell.mem-freed + @tr(" MB freed") : (Sys.mem-used + Sys.swap-used) + @tr(" MB used");
             color: Shell.mem-freed > 0 ? #9df0b4 : #ffffff; font-family: Theme.body; font-size: 13px; font-weight: 600;
-            animate color { duration: 300ms; }
+            animate color { duration: 120ms; }
         }
         Text {
             x: parent.width - self.width - 2px; y: 0; height: 16px;
@@ -2748,18 +2748,18 @@ export component SwitcherScreen inherits Rectangle {
             y: 22px; height: 10px; border-radius: 5px; background: #ffffff2a; clip: true;
             s1 := Rectangle {
                 x: 0; height: parent.height; width: parent.width * ram.sysmb / ram.all; background: ram.tone;
-                animate width { duration: 700ms; easing: cubic-bezier(0.2, 0.9, 0.1, 1); }
+                animate width { duration: 120ms; easing: cubic-bezier(0.2, 0.9, 0.1, 1); }
             }
             s2 := Rectangle {
                 x: s1.width; height: parent.height; width: parent.width * ram.andr / ram.all; background: ram.tone.mix(#9df0b4, 0.45);
-                animate x, width { duration: 700ms; easing: cubic-bezier(0.2, 0.9, 0.1, 1); }
+                animate x, width { duration: 120ms; easing: cubic-bezier(0.2, 0.9, 0.1, 1); }
             }
             // the swap in its own colour, never thinner than a sliver when used
             Rectangle {
                 x: s1.width + s2.width; height: parent.height;
                 width: Sys.swap-used > 0 ? max(3px, parent.width * Sys.swap-used / ram.all) : 0;
                 background: Theme.tertiary;
-                animate x, width { duration: 700ms; easing: cubic-bezier(0.2, 0.9, 0.1, 1); }
+                animate x, width { duration: 120ms; easing: cubic-bezier(0.2, 0.9, 0.1, 1); }
             }
             Rectangle { x: parent.width * Sys.mem-total / ram.all - 1px; width: 2px; background: #00000080; }
         }

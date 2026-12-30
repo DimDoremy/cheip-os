@@ -94,8 +94,8 @@ export component MessagesApp inherits Rectangle {
         width: root.wide ? root.lw : root.width;
         x: root.in-thread && !root.wide ? -root.width * 0.25 : 0px;
         opacity: root.in-thread && !root.wide ? 0 : 1;
-        animate x { duration: 380ms; easing: Theme.ease; }
-        animate opacity { duration: 240ms; }
+        animate x { duration: 120ms; easing: Theme.ease; }
+        animate opacity { duration: 120ms; }
         if !root.searching && !root.picking: Text {
             x: 24px; y: 40px; width: list.width - 24px - 112px; overflow: elide;
             text: @tr("Messages");
@@ -210,7 +210,7 @@ export component MessagesApp inherits Rectangle {
         x: root.in-thread ? (root.wide ? root.lw : 0px) : root.width;
         visible: self.x < root.width;
         background: Theme.surface;
-        animate x { duration: 380ms; easing: Theme.ease; }
+        animate x { duration: 120ms; easing: Theme.ease; }
         // the composer grows with the text, up to five lines or so
         property <length> comp-h: max(52px, min(132px, ci.preferred-height + 28px));
         property <length> bar-h: self.comp-h + 24px;
