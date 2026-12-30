@@ -481,6 +481,7 @@ pub fn app_tone(id: &str) -> (Color, Color) {
         "notes" => (0xfbbc04, 0x3c2f00),
         "clock" => (0x202124, 0x8ab4f8),
         "settings" => (0x5f6368, 0xffffff),
+        "proxy" => (0x00796b, 0xffffff),
         "log" => (0x263238, 0x80cbc4),
         "calculator" => (0x4a3b00, 0xffe08a),
         "novagram" => (0x16181c, 0xd9a85c),

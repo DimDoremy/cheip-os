@@ -1,5 +1,5 @@
 import { Theme } from "theme.slint";
-import { Setup, Calc, Style, Clock, Sys, Shell, Cal, Notes, Cam, Remote, Phone, Msg, Web, Files, Settings, ScreenId, AppEntry, NotifItem, ToggleItem, RecentItem, DayCell, EventItem, NoteItem, CallRow, ContactRow, NumberRow, ThreadRow, Bubble, WebBlock, TabRow, LogSection, FileRow, WifiRow, CatRow, AlarmRow, CityRow, LapRow, SRow, Swatch, StoreG, DetoxG, WebG, Audio, Radio, Weather, AppOpts, Pick, SimG, MailG } from "data.slint";
+import { Setup, Calc, Style, Clock, Sys, Shell, Cal, Notes, Cam, Remote, Phone, Msg, Web, Files, Settings, ScreenId, AppEntry, NotifItem, ToggleItem, RecentItem, DayCell, EventItem, NoteItem, CallRow, ContactRow, NumberRow, ThreadRow, Bubble, WebBlock, TabRow, LogSection, FileRow, WifiRow, CatRow, AlarmRow, CityRow, LapRow, SRow, Swatch, StoreG, DetoxG, WebG, Audio, Radio, Weather, ProxyG, AppOpts, Pick, SimG, MailG } from "data.slint";
 import { LockScreen, HomeScreen, ControlsPanel, SwitcherScreen } from "screens.slint";
 import { CalendarApp, NotesApp, CameraApp, WlView } from "apps.slint";
 import { PhoneApp, CallOverlay } from "phone.slint";
@@ -12,6 +12,7 @@ import { DetoxApp, DetoxHome } from "detox.slint";
 import { WebBar, WebTop, WebAddress, WebTabs, WebMenu, WebHomeSheet, WebSelBar } from "webchrome.slint";
 import { TwentyApp, TowerApp } from "games.slint";
 import { WeatherApp } from "weather.slint";
+import { ProxyApp } from "proxy.slint";
 import { MailApp } from "mail.slint";
 import { RemoteApp } from "remote.slint";
 import { NovaApp, NovaCall, NovaCallBar, Nova, NovaChat, NovaMsg, NovaReact, NovaLink, Ink } from "../../apps/novagram/ui/app.slint";
@@ -32,7 +33,7 @@ import { PickSheet } from "picker.slint";
 import { ShareSheet } from "share.slint";
 import { SimPinScreen } from "sim.slint";
 
-export { ShareG, SimG, Pick, PickEntry, StoreG, StoreItem, WlLayer, DetoxG, DetoxItem, WebG, WebTab, Games, TileCell, TowerBlock, Weather, WxHour, WxDay, WxPlace, Audio, Music, Radio, MediaRow, AppOpts, OptRow, MailG, MailRow, MailBox, MailAtt } from "data.slint";
+export { ShareG, SimG, Pick, PickEntry, StoreG, StoreItem, WlLayer, DetoxG, DetoxItem, WebG, WebTab, Games, TileCell, TowerBlock, Weather, WxHour, WxDay, WxPlace, Audio, Music, Radio, MediaRow, AppOpts, OptRow, MailG, MailRow, MailBox, MailAtt, ProxyG, PxGroup, PxNode } from "data.slint";
 export { Setup, Calc, Kbd, Theme, Icons, Style, Clock, Sys, Shell, Cal, Notes, Cam, Remote, Phone, Msg, Web, Files, Settings, ScreenId, AppEntry, NotifItem, ToggleItem, RecentItem, DayCell, EventItem, NoteItem, CallRow, ContactRow, NumberRow, ThreadRow, Bubble, WebBlock, TabRow, FileRow, WifiRow, CatRow, AlarmRow, CityRow, LapRow, SRow, Swatch }
 
 // System log: what the phone is doing (cores, clock, charger, USB, network, input)
@@ -132,7 +133,7 @@ export component AppWindow inherits Window {
     // clock and battery updates cost almost nothing (0.6.0 kept redrawing
     // the whole interface behind it: battery drain while locked)
     property <bool> awake: !Shell.screen-off;
-    property <bool> system-app: Shell.app-id == "calendar" || Shell.app-id == "notes" || Shell.app-id == "camera" || Shell.app-id == "settings" || Shell.app-id == "phone" || Shell.app-id == "messages" || Shell.app-id == "browser" || Shell.app-id == "files" || Shell.app-id == "clock" || Shell.app-id == "calculator" || Shell.app-id == "store" || Shell.app-id == "detox" || Shell.app-id == "2048" || Shell.app-id == "tower" || Shell.app-id == "weather" || Shell.app-id == "music" || Shell.app-id == "radio" || Shell.app-id == "mail" || Shell.app-id == "novagram" || Shell.app-id == "maps" || Shell.app-id == "code" || Shell.app-id == "remote";
+    property <bool> system-app: Shell.app-id == "calendar" || Shell.app-id == "notes" || Shell.app-id == "camera" || Shell.app-id == "settings" || Shell.app-id == "phone" || Shell.app-id == "messages" || Shell.app-id == "browser" || Shell.app-id == "files" || Shell.app-id == "clock" || Shell.app-id == "calculator" || Shell.app-id == "store" || Shell.app-id == "detox" || Shell.app-id == "2048" || Shell.app-id == "tower" || Shell.app-id == "weather" || Shell.app-id == "music" || Shell.app-id == "radio" || Shell.app-id == "mail" || Shell.app-id == "novagram" || Shell.app-id == "maps" || Shell.app-id == "code" || Shell.app-id == "remote" || Shell.app-id == "proxy";
 
     // Avanzamento del gesto di chiusura (0 = app intera, 1 = scheda piccola)
     property <float> drag-p: min(1, max(0, Shell.close-drag / 420px));
@@ -372,6 +373,7 @@ export component AppWindow inherits Window {
             if Shell.app-id == "2048": TwentyApp { }
             if Shell.app-id == "tower": TowerApp { }
             if Shell.app-id == "weather": WeatherApp { }
+            if Shell.app-id == "proxy": ProxyApp { }
             if Shell.app-id == "mail": MailApp { }
             if Shell.app-id == "remote": RemoteApp { }
             // Novagram (apps/novagram): its own colours, the system's bar on top
@@ -491,6 +493,7 @@ export component AppWindow inherits Window {
             if ((Shell.app-id == "music" || Shell.app-id == "radio") && Audio.full) { Audio.full = false; return; }
             if (Shell.app-id == "radio" && Radio.pod-open) { Radio.pod-open = false; return; }
             if (Shell.app-id == "weather" && Weather.adding) { Weather.adding = false; return; }
+            if (Shell.app-id == "proxy" && ProxyG.page != "") { ProxyG.close-group(); return; }
             if (Shell.app-id == "calendar" && Cal.import-open) { Cal.import-cancel(); return; }
             if (Shell.app-id == "calendar" && Cal.links-open) { Cal.links-open = false; return; }
             if (Shell.app-id == "calendar" && Cal.viewing) { Cal.viewing = false; return; }

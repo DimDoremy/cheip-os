@@ -90,6 +90,7 @@ pub mod linux_apps;
 pub mod games;
 pub mod ctl_games;
 pub mod ctl_weather;
+pub mod ctl_proxy;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod ctl_remote;
 pub mod ctl_audio;

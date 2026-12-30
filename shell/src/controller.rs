@@ -134,7 +134,7 @@ pub fn when(ts: i64, now: NaiveDateTime) -> String {
 }
 
 /// App di sistema: (id, nome, nel dock)
-pub const SYSTEM_APPS: [(&str, &str, bool); 22] = [
+pub const SYSTEM_APPS: [(&str, &str, bool); 23] = [
     ("phone", "Phone", true),
     ("messages", "Messages", true),
     ("browser", "Browser", true),
@@ -145,6 +145,7 @@ pub const SYSTEM_APPS: [(&str, &str, bool); 22] = [
     ("clock", "Clock", false),
     ("calculator", "Calculator", false),
     ("settings", "Settings", false),
+    ("proxy", "Proxy", false),
     ("store", "Store", false),
     ("detox", "Detox", false),
     ("2048", "2048", false),
@@ -261,6 +262,7 @@ pub fn glyph(ui: &AppWindow, id: &str) -> SharedString {
         "notes" => i.get_app_notes(),
         "clock" => i.get_app_clock(),
         "settings" | "system" => i.get_app_settings(),
+        "proxy" => i.get_shield_f(),
         "log" => i.get_code_f(),
         "calculator" => i.get_app_calculator(),
         "store" => i.get_app_store(),
@@ -4389,6 +4391,7 @@ pub fn wire(ui: &AppWindow, store: Store, now: NaiveDateTime, live: bool) -> Sha
     crate::ctl_appopts::wire(ui, &st);
     crate::ctl_cal::wire(ui, &st);
     crate::ctl_weather::wire(ui, &st);
+    crate::ctl_proxy::wire(ui, &st);
     #[cfg(not(target_arch = "wasm32"))]
     if live {
         crate::ctl_remote::wire(ui, &st);

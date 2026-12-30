@@ -1,0 +1,48 @@
+# Shell-only ARM64 cross-build for the native mihomo Proxy app (no kernel rebuild).
+name: Proxy native shell
+
+on:
+  push:
+    branches: [zh-tun-build]
+    paths: ["shell/**", "translations/**", ".github/workflows/proxy-shell.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proxy-shell-build
+  cancel-in-progress: true
+
+jobs:
+  shell-aarch64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CHEIP_ARCH: aarch64
+      CHEIP_FEATURES: device
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        run: |
+          VER="$(tr -d ' \n' < RELEASE)"
+          sed -i "0,/^version = .*/s//version = \"$VER\"/" shell/Cargo.toml
+      - name: Alpine edge aarch64 sysroot
+        run: sh scripts/cross-sysroot.sh "$PWD/sysroot"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: v1-angler-u2404
+          workspaces: shell
+      - name: Build
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+        run: sh scripts/cross-shell.sh sysroot cheip-shell-aarch64 strip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proxy-shell-bin
+          path: cheip-shell-aarch64
+          retention-days: 7

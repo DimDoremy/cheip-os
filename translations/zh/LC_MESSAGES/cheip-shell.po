@@ -4066,3 +4066,214 @@ msgstr "耳机与手机号"
 
 msgid "This phone has a 32-bit processor"
 msgstr "此手机配备 32 位处理器"
+
+msgid "Alive nodes: %1/%2"
+msgstr "可用节点：%1/%2"
+
+msgid "All apps proxied automatically"
+msgstr "所有应用自动走代理（无需设置端口）"
+
+msgid "Applying changes…"
+msgstr "正在应用更改…"
+
+msgid "Australia"
+msgstr "澳大利亚"
+
+msgid "Auto group switches by latency; tap the bolt icon to re-test"
+msgstr "自动选择组按延迟自动切换；点右上角闪电图标重新测速"
+
+msgid "Auto group: tap bolt to test speed"
+msgstr "自动测速组：点右上角闪电重新测速"
+
+msgid "Canada"
+msgstr "加拿大"
+
+msgid "Cannot reach proxy service"
+msgstr "无法连接代理服务，请稍候重试"
+
+msgid "China"
+msgstr "中国"
+
+msgid "Connections"
+msgstr "连接数"
+
+msgid "Core is starting; groups will appear shortly"
+msgstr "核心正在加载规则，策略组稍候自动显示"
+
+msgid "Core restarted"
+msgstr "核心已重启"
+
+msgid "Core starting…"
+msgstr "核心启动中…"
+
+msgid "Direct"
+msgstr "直连"
+
+msgid "Downloaded"
+msgstr "下载流量"
+
+msgid "Exit & traffic"
+msgstr "出口与流量"
+
+msgid "Exit direct (not proxied)"
+msgstr "直连出口（未走代理）"
+
+msgid "Exit via proxy"
+msgstr "经代理出口"
+
+msgid "France"
+msgstr "法国"
+
+msgid "Germany"
+msgstr "德国"
+
+msgid "Global"
+msgstr "全局"
+
+msgid "Global TUN"
+msgstr "全局 TUN"
+
+msgid "Global TUN active"
+msgstr "全局 TUN 已接管"
+
+msgid "Global TUN off"
+msgstr "全局 TUN 已关闭"
+
+msgid "Global TUN on"
+msgstr "全局 TUN 已开启"
+
+msgid "Hong Kong"
+msgstr "香港"
+
+msgid "India"
+msgstr "印度"
+
+msgid "Indonesia"
+msgstr "印度尼西亚"
+
+msgid "Japan"
+msgstr "日本"
+
+msgid "Korea"
+msgstr "韩国"
+
+msgid "Latency test done"
+msgstr "测速完成"
+
+msgid "Malaysia"
+msgstr "马来西亚"
+
+msgid "Mode updated"
+msgstr "模式已切换"
+
+msgid "Netherlands"
+msgstr "荷兰"
+
+msgid "No matching nodes"
+msgstr "没有匹配的节点"
+
+msgid "Nodes & groups"
+msgstr "节点与策略组"
+
+msgid "Now:"
+msgstr "当前："
+
+msgid "Philippines"
+msgstr "菲律宾"
+
+msgid "Policy routing not in kernel"
+msgstr "当前内核不支持策略路由"
+
+msgid "Port proxy active (TUN off)"
+msgstr "端口代理运行中（TUN 未开）"
+
+msgid "Proxy"
+msgstr "代理"
+
+msgid "Proxy is off. Turn on the service to manage nodes"
+msgstr "代理未开启，开启代理服务后可管理节点"
+
+msgid "Proxy mode"
+msgstr "代理模式"
+
+msgid "Proxy service"
+msgstr "代理服务"
+
+msgid "Proxy service off"
+msgstr "代理服务已关闭"
+
+msgid "Proxy started"
+msgstr "代理已开启"
+
+msgid "Proxy stopped"
+msgstr "代理已停止"
+
+msgid "Ready"
+msgstr "就绪"
+
+msgid "Restart core"
+msgstr "重启核心"
+
+msgid "Rules"
+msgstr "规则"
+
+msgid "Runtime logs"
+msgstr "运行日志"
+
+msgid "Russia"
+msgstr "俄罗斯"
+
+msgid "Search nodes"
+msgstr "搜索节点"
+
+msgid "Singapore"
+msgstr "新加坡"
+
+msgid "South Korea"
+msgstr "韩国"
+
+msgid "Stopped"
+msgstr "已停止"
+
+msgid "Switched to %1"
+msgstr "已切换到 %1"
+
+msgid "Taiwan"
+msgstr "台湾"
+
+msgid "Tap Test exit to see your real IP location"
+msgstr "点击「测出口」查看当前出口 IP 与地区"
+
+msgid "Tap to route whole phone through proxy"
+msgstr "开启后整机流量经代理转发"
+
+msgid "Test exit"
+msgstr "测出口"
+
+msgid "Testing…"
+msgstr "测试中…"
+
+msgid "Thailand"
+msgstr "泰国"
+
+msgid "Timeout"
+msgstr "超时"
+
+msgid "United Arab Emirates"
+msgstr "阿联酋"
+
+msgid "United Kingdom"
+msgstr "英国"
+
+msgid "United States"
+msgstr "美国"
+
+msgid "Uploaded"
+msgstr "上传流量"
+
+msgid "Vietnam"
+msgstr "越南"
+
+msgid "groups"
+msgstr "个策略组"
+

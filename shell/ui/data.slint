@@ -789,6 +789,54 @@ export struct WxHour { time: string, temp: string, glyph: string, rain: string }
 export struct WxDay { day: string, glyph: string, lo: int, hi: int, rain: string, desc: string }
 export struct WxPlace { name: string, sub: string, cur: bool }
 // Weather (open-meteo, no account, no key)
+// Proxy (mihomo): native system app talking to the loopback mihomo-app service
+export struct PxGroup { name: string, label: string, kind: string, now: string, now-label: string, count: int }
+export struct PxNode { name: string, label: string, cur: bool, delay: int }
+export global ProxyG {
+    in property <string> page: "";
+    in property <bool> power-on: false;
+    in property <bool> tun-on: false;
+    in property <bool> tun-supported: true;
+    in property <bool> core-running: false;
+    in property <bool> tun-up: false;
+    in property <int> mode-idx: 0;
+    in property <int> connections: 0;
+    in property <string> up-text: "0 B";
+    in property <string> down-text: "0 B";
+    in property <string> port-text: "127.0.0.1:7897";
+    in property <string> exit-text: "";
+    in property <string> exit-sub: "";
+    in property <bool> exit-busy: false;
+    in property <bool> busy: false;
+    in property <bool> loading-groups: false;
+    in property <string> error: "";
+    in property <string> notice: "";
+    in property <[PxGroup]> groups;
+    in property <[PxNode]> nodes;
+    in property <int> active-group: -1;
+    in property <string> active-group-label: "";
+    in property <string> active-group-now: "";
+    in property <bool> active-is-selector: true;
+    in property <bool> testing-group: false;
+    in-out property <string> search-q: "";
+    in property <string> logs-text: "";
+    in property <bool> logs-loading: false;
+    callback opened();
+    callback refresh();
+    callback set-power(bool);
+    callback set-tun(bool);
+    callback set-mode(int);
+    callback open-group(int);
+    callback close-group();
+    callback search-nodes(string);
+    callback select-node(int);
+    callback delay-group(int);
+    callback test-exit();
+    callback restart-core();
+    callback open-logs();
+    callback refresh-logs();
+}
+
 export global Weather {
     in property <string> place: "";
     in property <string> temp: "";
