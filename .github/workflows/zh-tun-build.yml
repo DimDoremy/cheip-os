@@ -1,0 +1,88 @@
+# Parallel build of policy-routing kernel (boot.img) and Chinese + lite-anim cheip-shell.
+name: Zh and TUN build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zh-tun-build
+  cancel-in-progress: true
+
+jobs:
+  shell-aarch64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CHEIP_ARCH: aarch64
+      CHEIP_FEATURES: device
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        run: |
+          VER="$(tr -d ' \n' < RELEASE)"
+          sed -i "0,/^version = .*/s//version = \"$VER\"/" shell/Cargo.toml
+      - name: Alpine edge aarch64 sysroot
+        run: sh scripts/cross-sysroot.sh "$PWD/sysroot"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: v1-angler-u2404
+          workspaces: shell
+      - name: Build
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+        run: sh scripts/cross-shell.sh sysroot cheip-shell-aarch64 strip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zh-shell-bin
+          path: cheip-shell-aarch64
+          retention-days: 7
+
+  kernel-boot:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pre-fetch kernel source (avoid git.kernel.org 403) and inject files
+        env:
+          BT_FIRMWARE_B64: ${{ secrets.BT_FIRMWARE_B64 }}
+          WIFI_MAC: ${{ secrets.WIFI_MAC }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/angler-build /tmp/angler-inject
+          chmod 755 /tmp/angler-inject
+          curl -fL --retry 5 --retry-delay 5 "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.16.tar.gz" -o /tmp/angler-build/linux-6.16.tar.gz
+          ls -lh /tmp/angler-build/linux-6.16.tar.gz
+          echo "$BT_FIRMWARE_B64" | base64 -d | xz -d > /tmp/angler-inject/BCM4358A3_RFSW.hcd
+          test "$(stat -c %s /tmp/angler-inject/BCM4358A3_RFSW.hcd)" = "55935"
+          echo "64bfc238b7c410552e4ee49b976ed3226f18cf976303579b24048ec4d8281d4a  /tmp/angler-inject/BCM4358A3_RFSW.hcd" | sha256sum -c -
+          printf 'androidboot.wifimacaddr=%s androidboot.serialno=angler\n' "$WIFI_MAC" > /tmp/angler-inject/wifi-mac.log
+      - name: Build boot.img in Alpine 3.22 arm64 (native)
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            -v "$PWD":/src -w /src \
+            -v /tmp/angler-build:/tmp/angler-build \
+            -v /tmp/angler-inject:/inject:ro \
+            -e OUT=/src/devices/huawei-angler/out \
+            -e WORK=/tmp/angler-build \
+            -e BT_FIRMWARE=/inject/BCM4358A3_RFSW.hcd \
+            -e WIFI_MAC_LOG=/inject/wifi-mac.log \
+            alpine:3.22 sh -c 'mkdir -p "$OUT" && sh devices/huawei-angler/build.sh'
+          sudo chown -R "$(id -u):$(id -g)" devices/huawei-angler/out
+          for f in boot.img mem cyc; do
+            test -s "devices/huawei-angler/out/$f" || { echo "missing $f"; exit 1; }
+          done
+          python3 -c 'd=open("devices/huawei-angler/out/boot.img","rb").read(8); assert d==b"ANDROID!", d'
+          grep -E "CONFIG_(IP_ADVANCED_ROUTER|IP_MULTIPLE_TABLES|FIB_RULES)=" devices/huawei-angler/out/config-gpu
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zh-tun-kernel-boot
+          path: devices/huawei-angler/out/boot.img
+          retention-days: 7
