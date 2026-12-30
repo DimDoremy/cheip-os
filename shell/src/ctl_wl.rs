@@ -1208,7 +1208,7 @@ mod sandbox_tests {
 }
 
 fn spawn_app(app: &str, prog: &str, args: &[String], socket: &str) {
-    let boxed = if app.starts_with("linux.") {
+    let boxed = if app.starts_with("linux.") && app != "linux.flclash" {
         // camera and microphone only for the apps allowed in their Store page
         sandbox_args("").map(|mut a| {
             a.extend(own_home(app));
