@@ -1,0 +1,429 @@
+# Unofficial build of Cheip OS for Google Nexus 6P (huawei-angler).
+# Base: upstream main + devices/huawei-angler/ from PR #342 (Kahtaf).
+# Follows devices/huawei-angler/README.md + lk2nd/SMP.md.
+# Never commits vendor blobs: BT firmware comes from an encrypted secret.
+name: Angler port build
+
+on:
+  push:
+    branches: [angler-build]
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Reuse shell/kernel/lk2nd artifacts from this completed run id"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: angler-port-build
+  cancel-in-progress: true
+
+jobs:
+  shell-aarch64:
+    if: ${{ github.event_name == 'push' || inputs.source_run_id == '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      CHEIP_ARCH: aarch64
+      CHEIP_FEATURES: device
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        run: |
+          VER="$(tr -d ' \n' < RELEASE)"
+          sed -i "0,/^version = .*/s//version = \"$VER\"/" shell/Cargo.toml
+      - name: Alpine edge aarch64 sysroot
+        run: sh scripts/cross-sysroot.sh "$PWD/sysroot"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: v1-angler-u2404
+          workspaces: shell
+      - name: Build
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+        run: sh scripts/cross-shell.sh sysroot cheip-shell-aarch64 strip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: port-shell-aarch64
+          path: cheip-shell-aarch64
+          retention-days: 7
+
+  kernel-boot:
+    if: ${{ github.event_name == 'push' || inputs.source_run_id == '' }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pre-fetch kernel source (avoid git.kernel.org 403) and inject files
+        env:
+          BT_FIRMWARE_B64: ${{ secrets.BT_FIRMWARE_B64 }}
+          WIFI_MAC: ${{ secrets.WIFI_MAC }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/angler-build /tmp/angler-inject
+          chmod 755 /tmp/angler-inject
+          curl -fL --retry 5 --retry-delay 5 "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.16.tar.gz" -o /tmp/angler-build/linux-6.16.tar.gz
+          ls -lh /tmp/angler-build/linux-6.16.tar.gz
+          echo "$BT_FIRMWARE_B64" | base64 -d | xz -d > /tmp/angler-inject/BCM4358A3_RFSW.hcd
+          test "$(stat -c %s /tmp/angler-inject/BCM4358A3_RFSW.hcd)" = "55935"
+          echo "64bfc238b7c410552e4ee49b976ed3226f18cf976303579b24048ec4d8281d4a  /tmp/angler-inject/BCM4358A3_RFSW.hcd" | sha256sum -c -
+          printf 'androidboot.wifimacaddr=%s androidboot.serialno=angler\n' "$WIFI_MAC" > /tmp/angler-inject/wifi-mac.log
+      - name: Build boot.img in Alpine 3.22 arm64 (native)
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            -v "$PWD":/src -w /src \
+            -v /tmp/angler-build:/tmp/angler-build \
+            -v /tmp/angler-inject:/inject:ro \
+            -e OUT=/src/devices/huawei-angler/out \
+            -e WORK=/tmp/angler-build \
+            -e BT_FIRMWARE=/inject/BCM4358A3_RFSW.hcd \
+            -e WIFI_MAC_LOG=/inject/wifi-mac.log \
+            alpine:3.22 sh -c 'mkdir -p "$OUT" && sh devices/huawei-angler/build.sh'
+          sudo chown -R "$(id -u):$(id -g)" devices/huawei-angler/out
+          for f in boot.img mem cyc angler_mx.ko angler_s8.ko; do
+            test -s "devices/huawei-angler/out/$f" || { echo "missing $f"; exit 1; }
+          done
+          python3 -c 'd=open("devices/huawei-angler/out/boot.img","rb").read(8); assert d==b"ANDROID!", d'
+          ls -lh devices/huawei-angler/out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angler-kernel-out
+          path: devices/huawei-angler/out/
+          retention-days: 7
+
+  lk2nd:
+    if: ${{ github.event_name == 'push' || inputs.source_run_id == '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build lk2nd 23.1 with angler SMP patch (Alpine 3.22 + arm-none-eabi)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lk-out" && chmod 777 "$RUNNER_TEMP/lk-out"
+          docker run --rm \
+            -v "$PWD":/src:ro \
+            -v "$RUNNER_TEMP/lk-out":/out \
+            alpine:3.22 sh -c '
+              set -eu
+              apk add --no-cache build-base git gcc-arm-none-eabi python3 dtc dtc-dev tar patch bash gzip >/dev/null
+              cd /tmp
+              git clone --depth 1 --branch 23.1 https://github.com/msm8916-mainline/lk2nd.git lk
+              cd lk
+              git apply /src/devices/huawei-angler/lk2nd/0001-msm8994-smp.patch
+              make -j"$(nproc)" LKLE_CFLAGS=-Werror TOOLCHAIN_PREFIX=arm-none-eabi- LK2ND_VERSION=23.1-angler-smp lk2nd-msm8994
+              cd build-lk2nd-msm8994
+              ls -la lk.bin-dtb ramdisk.img
+              python3 /src/devices/huawei-angler/files/mkbootimg.py \
+                --kernel lk.bin-dtb --ramdisk ramdisk.img \
+                --cmdline lk2nd --ramdisk_offset 0x1000000 --tags_offset 0x100 \
+                -o /out/lk2nd.img
+            '
+          python3 -c "d=open('$RUNNER_TEMP/lk-out/lk2nd.img','rb').read(8); assert d==b'ANDROID!', d"
+          sha256sum "$RUNNER_TEMP/lk-out/lk2nd.img"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angler-lk2nd
+          path: ${{ runner.temp }}/lk-out/lk2nd.img
+          retention-days: 7
+
+  rootfs:
+    if: >-
+      ${{ (github.event_name == 'push' && !cancelled() && needs.shell-aarch64.result == 'success' && needs.kernel-boot.result == 'success')
+          || (github.event_name == 'workflow_dispatch' && inputs.source_run_id != '') }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 240
+    needs: [shell-aarch64, kernel-boot]
+    env:
+      PMOS_PASSWORD: "147147"
+      ART_RUN: ${{ inputs.source_run_id || github.run_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download prebuilt shell and kernel outputs
+        run: |
+          set -euo pipefail
+          gh run download "$ART_RUN" -R "$GITHUB_REPOSITORY" -n port-shell-aarch64 -D prebuilt
+          gh run download "$ART_RUN" -R "$GITHUB_REPOSITORY" -n angler-kernel-out -D kernel-out
+          ls -la prebuilt kernel-out
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Version and prebuilt shell in source tarball
+        run: |
+          set -euo pipefail
+          VER="$(tr -d ' \n' < RELEASE)"
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          echo "DEV=huawei-angler" >> "$GITHUB_ENV"
+          sed -i "0,/^version = .*/s//version = \"$VER\"/" shell/Cargo.toml
+          sed -i "s/^pkgver=.*/pkgver=$VER/" packaging/cheip-shell/APKBUILD packaging/postmarketos-ui-cheip/APKBUILD
+          (cd shell && cargo metadata --format-version 1 > /dev/null)
+          chmod 755 prebuilt/cheip-shell-aarch64
+          git add -f prebuilt/cheip-shell-aarch64
+          if gh release download shell-dev -R cheipstudio-cmyk/cheip-os -p "cheip-calls-aarch64.tar.gz" -D prebuilt --clobber 2>/dev/null; then
+            git add -f prebuilt/cheip-calls-aarch64.tar.gz
+          else
+            echo "::warning::no call engine tarball, continuing without it"
+          fi
+          git add -u
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "angler build $VER" || true
+      - name: pmbootstrap install and signing keys
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq git openssl python3 kpartx xz-utils e2fsprogs coreutils android-sdk-libsparse-utils
+          command -v img2simg
+          command -v simg2img
+          git clone --depth 1 https://gitlab.postmarketos.org/postmarketOS/pmbootstrap.git "$HOME/pmbootstrap"
+          mkdir -p "$HOME/.local/bin"
+          ln -sf "$HOME/pmbootstrap/pmbootstrap.py" "$HOME/.local/bin/pmbootstrap"
+          chmod +x "$HOME/pmbootstrap/pmbootstrap.py"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          sudo modprobe loop || true
+          yes "" | pmbootstrap init || true
+          pmbootstrap config user cheip
+          pmbootstrap config hostname cheip-os
+          WORK="$(pmbootstrap config work | tail -n 1)"
+          APORTS="$(pmbootstrap config aports | tail -n 1)"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"
+          echo "APORTS=$APORTS" >> "$GITHUB_ENV"
+          mkdir -p "$WORK/config_abuild" "$WORK/config_apk_keys"
+          openssl genrsa -out /tmp/cheip.rsa 2048 2>/dev/null
+          openssl rsa -in /tmp/cheip.rsa -pubout -out keys/cheip-os.rsa.pub 2>/dev/null
+          cp /tmp/cheip.rsa "$WORK/config_abuild/cheip-os.rsa"
+          cp keys/cheip-os.rsa.pub "$WORK/config_abuild/cheip-os.rsa.pub"
+          cp keys/cheip-os.rsa.pub "$WORK/config_apk_keys/cheip-os.rsa.pub"
+          echo 'PACKAGER_PRIVKEY="/home/pmos/.abuild/cheip-os.rsa"' > "$WORK/config_abuild/abuild.conf"
+          chmod 600 "$WORK/config_abuild/cheip-os.rsa"
+          sudo chown -R 12345:12345 "$WORK/config_abuild"
+          ls -la "$APORTS/device/testing/device-huawei-angler"
+      - name: Build Cheip packages and install rootfs
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.local/bin:$PATH"
+          pmbootstrap config device huawei-angler
+          mkdir -p "$APORTS/cheip"
+          rm -rf "$APORTS/cheip/cheip-shell" "$APORTS/cheip/postmarketos-ui-cheip"
+          cp -r packaging/cheip-shell packaging/postmarketos-ui-cheip "$APORTS/cheip/"
+          git archive --format=tar.gz --prefix="cheip-os-$VER/" -o "$APORTS/cheip/cheip-shell/cheip-os-$VER.tar.gz" HEAD
+          cp keys/cheip-os.rsa.pub "$APORTS/cheip/postmarketos-ui-cheip/"
+          pmbootstrap config ui cheip
+          for pk in cheip-shell postmarketos-ui-cheip; do
+            pmbootstrap checksum "$pk" || { echo "::error::checksum $pk"; tail -n 60 "$WORK/log.txt"; exit 1; }
+          done
+          tar -tzf "$APORTS/cheip/cheip-shell/cheip-os-$VER.tar.gz" | grep "prebuilt/cheip-shell-aarch64"
+          pmbootstrap build --arch aarch64 cheip-shell postmarketos-ui-cheip || { sleep 60; pmbootstrap build --arch aarch64 cheip-shell postmarketos-ui-cheip; } || { tail -n 120 "$WORK/log.txt"; exit 1; }
+          ADD_CSV=$(python3 - <<'PY'
+          pkgs = ["mesa-dri-gallium", "mesa-gbm", "mesa-egl", "mesa-gles",
+                  "libdrm", "mesa-utils", "tzdata"]
+          pkgs += open("devices/huawei-angler/files/camera-packages").read().split()
+          print(",".join(dict.fromkeys(p.strip() for p in pkgs if p.strip())))
+          PY
+          )
+          echo "Adding packages: $ADD_CSV"
+          pmbootstrap -y install --zap --password "$PMOS_PASSWORD" --add "$ADD_CSV" || { tail -n 150 "$WORK/log.txt"; exit 1; }
+      - name: Assemble bare ext4 rootfs on userdata layout and pack sparse image
+        env:
+          BT_FIRMWARE_B64: ${{ secrets.BT_FIRMWARE_B64 }}
+        run: |
+          set -euo pipefail
+          CH="$WORK/chroot_rootfs_huawei-angler"
+          ls -d "$WORK"/chroot_rootfs_* || true
+          test -d "$CH/usr" || { echo "chroot rootfs not found at $CH"; exit 1; }
+          test -e "$CH/sbin/init" || { echo "/sbin/init missing in rootfs"; exit 1; }
+          test -x "$CH/usr/bin/cheip-shell" || { echo "cheip-shell binary missing"; exit 1; }
+
+          STAGE="$PWD/rootfs-stage"
+          sudo rm -rf "$STAGE"
+          mkdir -p "$STAGE"
+          sudo cp -a "$CH/." "$STAGE/"
+
+          sudo STAGE="$STAGE" BT_FIRMWARE_B64="$BT_FIRMWARE_B64" bash -s <<'EOS'
+          set -euo pipefail
+          S="$STAGE"
+          mkdir -p "$S/usr/local/bin" "$S/usr/local/sbin" "$S/usr/local/lib/angler" "$S/lib/firmware/brcm" "$S/var/lib/cheip"
+          install -m755 devices/huawei-angler/files/rootfs-init "$S/init"
+          install -m755 kernel-out/mem "$S/usr/local/bin/mem"
+          install -m755 kernel-out/cyc "$S/usr/local/bin/cyc"
+          install -m755 -t "$S/usr/local/lib/angler" \
+            devices/huawei-angler/cpuclk/setfreq.sh \
+            devices/huawei-angler/cpuclk/probe.sh \
+            devices/huawei-angler/cpuclk/stress.sh
+          install -m644 -t "$S/usr/local/lib/angler" \
+            kernel-out/angler_mx.ko kernel-out/angler_s8.ko
+          install -m755 devices/huawei-angler/files/angler-rtc "$S/usr/local/sbin/angler-rtc"
+
+          printf 'SLINT_SCALE_FACTOR=2\n' > "$S/var/lib/cheip/shell.env"
+
+          echo "$BT_FIRMWARE_B64" | base64 -d | xz -d > /tmp/angler-bt.hcd
+          echo "64bfc238b7c410552e4ee49b976ed3226f18cf976303579b24048ec4d8281d4a  /tmp/angler-bt.hcd" | sha256sum -c -
+          install -m644 /tmp/angler-bt.hcd "$S/lib/firmware/brcm/BCM.huawei,angler.hcd"
+
+          printf '/dev/mmcblk1p44 / ext4 defaults 0 1\n' > "$S/etc/fstab"
+
+          if [ ! -e "$S/sbin/udevd" ] && [ -f "$S/usr/bin/udevd" ]; then
+            ln -s /usr/bin/udevd "$S/sbin/udevd"
+          fi
+          touch "$S/etc/conf.d/udev-trigger"
+          sed -i '/^rc_coldplug=/d' "$S/etc/conf.d/udev-trigger"
+          echo 'rc_coldplug="NO"' >> "$S/etc/conf.d/udev-trigger"
+
+          mkdir -p "$S/etc/runlevels/default"
+          for svc in cheip-shell networkmanager bluetooth cheip-bootcheck cheip-firmware cheip-usb dropbear; do
+            if [ -f "$S/etc/init.d/$svc" ] && [ ! -e "$S/etc/runlevels/default/$svc" ]; then
+              ln -s "/etc/init.d/$svc" "$S/etc/runlevels/default/$svc"
+            fi
+          done
+
+          echo "== runlevels default =="
+          ls -la "$S/etc/runlevels/default/" || true
+          echo "== checks =="
+          test -x "$S/init"
+          grep -qx 'exec /sbin/init' "$S/init"
+          test -x "$S/sbin/init"
+          test -x "$S/sbin/udevd"
+          test -x "$S/usr/bin/cheip-shell"
+          test -x "$S/usr/local/bin/mem" && test -x "$S/usr/local/bin/cyc"
+          test -f "$S/usr/local/lib/angler/angler_mx.ko"
+          test -f "$S/usr/local/lib/angler/angler_s8.ko"
+          grep -q '/dev/mmcblk1p44' "$S/etc/fstab"
+          grep -q 'SLINT_SCALE_FACTOR=2' "$S/var/lib/cheip/shell.env"
+          test -e "$S/etc/runlevels/default/cheip-shell"
+          test -e "$S/etc/runlevels/default/networkmanager"
+          echo "All rootfs checks passed."
+          EOS
+
+          USED=$(sudo du -s -B1 "$STAGE" | cut -f1)
+          SIZE=$(( ((USED * 12 / 10 + 512 * 1024 * 1024) / 1048576) * 1048576 ))
+          if [ "$SIZE" -lt 2147483648 ]; then SIZE=2147483648; fi
+          echo "Rootfs content $USED bytes; bare ext4 size $SIZE bytes"
+          RAW="$PWD/cheip-root.raw"
+          rm -f "$RAW" cheip-root.simg cheip-root.simg.xz
+          truncate -s "$SIZE" "$RAW"
+          sudo mkfs.ext4 -q -F -L pmOS_root -E lazy_itable_init=0,lazy_journal_init=0 -d "$STAGE" "$RAW"
+          set +e
+          sudo e2fsck -fy "$RAW"
+          rc=$?
+          set -e
+          if [ "$rc" -gt 1 ]; then echo "e2fsck failed rc=$rc"; exit "$rc"; fi
+          sudo chown "$(id -u):$(id -g)" "$RAW"
+          python3 -c '
+          d=open("cheip-root.raw","rb")
+          d.seek(1080)
+          m=d.read(2)
+          assert m==b"\x53\xef", m
+          print("ext4 superblock magic OK")
+          '
+          img2simg cheip-root.raw cheip-root.simg
+          simg2img cheip-root.simg /tmp/roundtrip.raw
+          cmp cheip-root.raw /tmp/roundtrip.raw
+          rm -f /tmp/roundtrip.raw cheip-root.raw
+          sha256sum cheip-root.simg > cheip-root.simg.sha256
+          cat cheip-root.simg.sha256
+          xz -T0 -6 cheip-root.simg
+          ls -lh cheip-root.simg.xz cheip-root.simg.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angler-rootfs-simg
+          path: |
+            cheip-root.simg.xz
+            cheip-root.simg.sha256
+          retention-days: 7
+
+  bundle:
+    if: ${{ !cancelled() && needs.rootfs.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    needs: [rootfs]
+    env:
+      ART_RUN: ${{ inputs.source_run_id || github.run_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download kernel, lk2nd and rootfs outputs
+        run: |
+          set -euo pipefail
+          gh run download "$ART_RUN" -R "$GITHUB_REPOSITORY" -n angler-kernel-out -D kout
+          gh run download "$ART_RUN" -R "$GITHUB_REPOSITORY" -n angler-lk2nd -D lk
+          gh run download "${{ github.run_id }}" -R "$GITHUB_REPOSITORY" -n angler-rootfs-simg -D rfs
+          ls -la kout lk rfs
+      - name: Verify and bundle flash files
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq android-sdk-libsparse-utils xz-utils
+          mkdir -p bundle
+          cp lk/lk2nd.img bundle/lk2nd.img
+          cp kout/boot.img bundle/boot.img
+          xz -dc rfs/cheip-root.simg.xz > bundle/cheip-root.simg
+          (cd bundle && sha256sum -c ../rfs/cheip-root.simg.sha256)
+          python3 - <<'PY'
+          for p in ("bundle/lk2nd.img", "bundle/boot.img"):
+              with open(p, "rb") as f:
+                  magic = f.read(8)
+              assert magic == b"ANDROID!", (p, magic)
+              print(p, "ANDROID! magic OK")
+          d = open("bundle/cheip-root.simg", "rb")
+          print("simg magic:", d.read(4).hex())
+          d.seek(0)
+          assert d.read(4) == b"\x3a\xff\x26\xed"
+          print("sparse ext4 magic OK")
+          PY
+          cat > bundle/FLASH-ORDER.txt <<'EOF'
+          Flash order (README + install.json):
+          0. Phone in bootloader fastboot: Vol-Down + Power (bootloader unlocked).
+             BACKUP must be complete and verified on PC first!
+          1. From stock bootloader fastboot:
+             fastboot flash userdata cheip-root.simg
+             fastboot erase misc
+             fastboot erase recovery
+             fastboot flash boot lk2nd.img
+             fastboot reboot
+             (phone enters lk2nd's own fastboot, product lk2nd-msm8994)
+          2. From lk2nd fastboot:
+             fastboot flash boot boot.img
+             fastboot reboot
+          Revert: restore backed-up partitions or flash Google factory image.
+          EOF
+          (cd bundle && sha256sum lk2nd.img boot.img cheip-root.simg > SHA256SUMS)
+          tar -czf cheip-huawei-angler-images.tar.gz -C bundle .
+          sha256sum cheip-huawei-angler-images.tar.gz
+          ls -lh cheip-huawei-angler-images.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cheip-huawei-angler-images
+          path: cheip-huawei-angler-images.tar.gz
+          compression-level: 0
+          retention-days: 14
+
+  factory-image:
+    if: ${{ github.event_name == 'push' || inputs.source_run_id == '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    continue-on-error: true
+    steps:
+      - name: Download Google stock factory image for angler as extra fallback
+        run: |
+          set -euo pipefail
+          curl -fL --retry 5 --retry-all-errors --retry-delay 10 \
+            -b "devsite_wall_acks=nexus-image-tos" \
+            -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36" \
+            -o factory.zip \
+            "https://dl.google.com/dl/android/aosp/angler-opm7.181205.001-factory-b75ce068.zip"
+          python3 -c 'import zipfile; z=zipfile.ZipFile("factory.zip"); bad=z.testzip(); assert bad is None, bad; print("zip OK:", len(z.namelist()), "entries")'
+          sha256sum factory.zip > factory.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angler-stock-factory-image
+          path: |
+            factory.zip
+            factory.zip.sha256
+          compression-level: 0
+          retention-days: 14
