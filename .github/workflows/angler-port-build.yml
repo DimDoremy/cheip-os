@@ -8,9 +8,16 @@ on:
   push:
     branches: [angler-build]
   workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Reuse shell/kernel/lk2nd artifacts from this completed run id"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: angler-port-build
@@ -18,6 +25,7 @@ concurrency:
 
 jobs:
   shell-aarch64:
+    if: ${{ github.event_name == 'push' || inputs.source_run_id == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -50,6 +58,7 @@ jobs:
           retention-days: 7
 
   kernel-boot:
+    if: ${{ github.event_name == 'push' || inputs.source_run_id == '' }}
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 90
     steps:
@@ -93,6 +102,7 @@ jobs:
           retention-days: 7
 
   lk2nd:
+    if: ${{ github.event_name == 'push' || inputs.source_run_id == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -128,25 +138,26 @@ jobs:
           retention-days: 7
 
   rootfs:
+    if: >-
+      ${{ (github.event_name == 'push' && !cancelled() && needs.shell-aarch64.result == 'success' && needs.kernel-boot.result == 'success')
+          || (github.event_name == 'workflow_dispatch' && inputs.source_run_id != '') }}
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 240
     needs: [shell-aarch64, kernel-boot]
     env:
       PMOS_PASSWORD: "147147"
+      ART_RUN: ${{ inputs.source_run_id || github.run_id }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: port-shell-aarch64
-          path: prebuilt/
-      - uses: actions/download-artifact@v4
-        with:
-          name: angler-kernel-out
-          path: kernel-out/
+      - name: Download prebuilt shell and kernel outputs
+        run: |
+          set -euo pipefail
+          gh run download "$ART_RUN" -R "$GITHUB_REPOSITORY" -n port-shell-aarch64 -D prebuilt
+          gh run download "$ART_RUN" -R "$GITHUB_REPOSITORY" -n angler-kernel-out -D kernel-out
+          ls -la prebuilt kernel-out
       - uses: dtolnay/rust-toolchain@stable
       - name: Version and prebuilt shell in source tarball
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           VER="$(tr -d ' \n' < RELEASE)"
@@ -239,21 +250,23 @@ jobs:
           sudo STAGE="$STAGE" BT_FIRMWARE_B64="$BT_FIRMWARE_B64" bash -s <<'EOS'
           set -euo pipefail
           S="$STAGE"
-          install -Dm755 devices/huawei-angler/files/rootfs-init "$S/init"
-          install -Dm755 kernel-out/mem "$S/usr/local/bin/mem"
-          install -Dm755 kernel-out/cyc "$S/usr/local/bin/cyc"
-          install -Dm755 devices/huawei-angler/cpuclk/setfreq.sh \
-                         devices/huawei-angler/cpuclk/probe.sh \
-                         devices/huawei-angler/cpuclk/stress.sh "$S/usr/local/lib/angler/"
-          install -Dm644 kernel-out/angler_mx.ko kernel-out/angler_s8.ko "$S/usr/local/lib/angler/"
-          install -Dm755 devices/huawei-angler/files/angler-rtc "$S/usr/local/sbin/angler-rtc"
+          mkdir -p "$S/usr/local/bin" "$S/usr/local/sbin" "$S/usr/local/lib/angler" "$S/lib/firmware/brcm" "$S/var/lib/cheip"
+          install -m755 devices/huawei-angler/files/rootfs-init "$S/init"
+          install -m755 kernel-out/mem "$S/usr/local/bin/mem"
+          install -m755 kernel-out/cyc "$S/usr/local/bin/cyc"
+          install -m755 -t "$S/usr/local/lib/angler" \
+            devices/huawei-angler/cpuclk/setfreq.sh \
+            devices/huawei-angler/cpuclk/probe.sh \
+            devices/huawei-angler/cpuclk/stress.sh
+          install -m644 -t "$S/usr/local/lib/angler" \
+            kernel-out/angler_mx.ko kernel-out/angler_s8.ko
+          install -m755 devices/huawei-angler/files/angler-rtc "$S/usr/local/sbin/angler-rtc"
 
-          mkdir -p "$S/var/lib/cheip"
           printf 'SLINT_SCALE_FACTOR=2\n' > "$S/var/lib/cheip/shell.env"
 
           echo "$BT_FIRMWARE_B64" | base64 -d | xz -d > /tmp/angler-bt.hcd
           echo "64bfc238b7c410552e4ee49b976ed3226f18cf976303579b24048ec4d8281d4a  /tmp/angler-bt.hcd" | sha256sum -c -
-          install -Dm644 /tmp/angler-bt.hcd "$S/lib/firmware/brcm/BCM.huawei,angler.hcd"
+          install -m644 /tmp/angler-bt.hcd "$S/lib/firmware/brcm/BCM.huawei,angler.hcd"
 
           printf '/dev/mmcblk1p44 / ext4 defaults 0 1\n' > "$S/etc/fstab"
 
@@ -264,10 +277,12 @@ jobs:
           sed -i '/^rc_coldplug=/d' "$S/etc/conf.d/udev-trigger"
           echo 'rc_coldplug="NO"' >> "$S/etc/conf.d/udev-trigger"
 
-          if [ -f "$S/etc/init.d/dropbear" ]; then
-            mkdir -p "$S/etc/runlevels/default"
-            ln -sf /etc/init.d/dropbear "$S/etc/runlevels/default/dropbear"
-          fi
+          mkdir -p "$S/etc/runlevels/default"
+          for svc in cheip-shell networkmanager bluetooth cheip-bootcheck cheip-firmware cheip-usb dropbear; do
+            if [ -f "$S/etc/init.d/$svc" ] && [ ! -e "$S/etc/runlevels/default/$svc" ]; then
+              ln -s "/etc/init.d/$svc" "$S/etc/runlevels/default/$svc"
+            fi
+          done
 
           echo "== runlevels default =="
           ls -la "$S/etc/runlevels/default/" || true
@@ -325,23 +340,21 @@ jobs:
           retention-days: 7
 
   bundle:
+    if: ${{ !cancelled() && needs.rootfs.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    needs: [kernel-boot, lk2nd, rootfs]
+    needs: [rootfs]
+    env:
+      ART_RUN: ${{ inputs.source_run_id || github.run_id }}
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: angler-kernel-out
-          path: kout/
-      - uses: actions/download-artifact@v4
-        with:
-          name: angler-lk2nd
-          path: lk/
-      - uses: actions/download-artifact@v4
-        with:
-          name: angler-rootfs-simg
-          path: rfs/
+      - name: Download kernel, lk2nd and rootfs outputs
+        run: |
+          set -euo pipefail
+          gh run download "$ART_RUN" -R "$GITHUB_REPOSITORY" -n angler-kernel-out -D kout
+          gh run download "$ART_RUN" -R "$GITHUB_REPOSITORY" -n angler-lk2nd -D lk
+          gh run download "${{ github.run_id }}" -R "$GITHUB_REPOSITORY" -n angler-rootfs-simg -D rfs
+          ls -la kout lk rfs
       - name: Verify and bundle flash files
         run: |
           set -euo pipefail
@@ -391,6 +404,7 @@ jobs:
           retention-days: 14
 
   factory-image:
+    if: ${{ github.event_name == 'push' || inputs.source_run_id == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     continue-on-error: true
