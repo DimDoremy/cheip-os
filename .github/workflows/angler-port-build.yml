@@ -279,7 +279,7 @@ jobs:
 
           mkdir -p "$S/etc/runlevels/default"
           for svc in cheip-shell networkmanager bluetooth cheip-bootcheck cheip-firmware cheip-usb dropbear; do
-            if [ -f "$S/etc/init.d/$svc" ] && [ ! -e "$S/etc/runlevels/default/$svc" ]; then
+            if [ -f "$S/etc/init.d/$svc" ] && [ ! -L "$S/etc/runlevels/default/$svc" ]; then
               ln -s "/etc/init.d/$svc" "$S/etc/runlevels/default/$svc"
             fi
           done
@@ -297,8 +297,8 @@ jobs:
           test -f "$S/usr/local/lib/angler/angler_s8.ko"
           grep -q '/dev/mmcblk1p44' "$S/etc/fstab"
           grep -q 'SLINT_SCALE_FACTOR=2' "$S/var/lib/cheip/shell.env"
-          test -e "$S/etc/runlevels/default/cheip-shell"
-          test -e "$S/etc/runlevels/default/networkmanager"
+          { test -L "$S/etc/runlevels/default/cheip-shell" || test -e "$S/etc/runlevels/default/cheip-shell"; }
+          { test -L "$S/etc/runlevels/default/networkmanager" || test -e "$S/etc/runlevels/default/networkmanager"; }
           echo "All rootfs checks passed."
           EOS
 
