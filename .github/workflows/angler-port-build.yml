@@ -200,13 +200,19 @@ jobs:
           set -euo pipefail
           export PATH="$HOME/.local/bin:$PATH"
           pmbootstrap config device huawei-angler
-          sh scripts/pmaports-cheip.sh "$APORTS"
-          cp keys/cheip-os.rsa.pub "$APORTS/cheip/postmarketos-ui-cheip/cheip-os.rsa.pub"
+          mkdir -p "$APORTS/cheip"
+          rm -rf "$APORTS/cheip/cheip-shell" "$APORTS/cheip/postmarketos-ui-cheip"
+          cp -r packaging/cheip-shell packaging/postmarketos-ui-cheip "$APORTS/cheip/"
+          git archive --format=tar.gz --prefix="cheip-os-$VER/" -o "$APORTS/cheip/cheip-shell/cheip-os-$VER.tar.gz" HEAD
+          cp keys/cheip-os.rsa.pub "$APORTS/cheip/postmarketos-ui-cheip/"
           pmbootstrap config ui cheip
+          for pk in cheip-shell postmarketos-ui-cheip; do
+            pmbootstrap checksum "$pk" || { echo "::error::checksum $pk"; tail -n 60 "$WORK/log.txt"; exit 1; }
+          done
           tar -tzf "$APORTS/cheip/cheip-shell/cheip-os-$VER.tar.gz" | grep "prebuilt/cheip-shell-aarch64"
-          pmbootstrap build --arch aarch64 cheip-shell postmarketos-ui-cheip cheip-app-calculator || { sleep 60; pmbootstrap build --arch aarch64 cheip-shell postmarketos-ui-cheip cheip-app-calculator; }
+          pmbootstrap build --arch aarch64 cheip-shell postmarketos-ui-cheip || { sleep 60; pmbootstrap build --arch aarch64 cheip-shell postmarketos-ui-cheip; } || { tail -n 120 "$WORK/log.txt"; exit 1; }
           ADD_CSV=$(python3 - <<'PY'
-          pkgs = ["cheip-app-calculator", "mesa-dri-gallium", "mesa-gbm", "mesa-egl", "mesa-gles",
+          pkgs = ["mesa-dri-gallium", "mesa-gbm", "mesa-egl", "mesa-gles",
                   "libdrm", "mesa-utils", "tzdata"]
           pkgs += open("devices/huawei-angler/files/camera-packages").read().split()
           print(",".join(dict.fromkeys(p.strip() for p in pkgs if p.strip())))
