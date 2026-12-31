@@ -2,6 +2,14 @@
 name: Zh and TUN build
 
 on:
+  push:
+    branches: [zh-tun-build]
+    paths:
+      - "devices/huawei-angler/kernel/**"
+      - "devices/huawei-angler/gpu/**"
+      - "devices/huawei-angler/files/**"
+      - "devices/huawei-angler/build.sh"
+      - ".github/workflows/zh-tun-build.yml"
   workflow_dispatch:
 
 permissions:
