@@ -56,3 +56,9 @@ CONFIG_BRCMFMAC_PCIE=y
 # Policy routing (ip rule / fib_rules) for mihomo TUN auto-route without loops
 CONFIG_IP_ADVANCED_ROUTER=y
 CONFIG_IP_MULTIPLE_TABLES=y
+
+# Waydroid (Android container): Binder IPC nodes and freezer cgroup for LXC
+CONFIG_ANDROID_BINDER_IPC=y
+# CONFIG_ANDROID_BINDERFS is not set
+CONFIG_ANDROID_BINDER_DEVICES="binder,hwbinder,vndbinder"
+CONFIG_CGROUP_FREEZER=y
