@@ -80,3 +80,7 @@ CONFIG_IP_NF_RAW=m
 CONFIG_NFT_FIB=m
 CONFIG_NFT_FIB_IPV4=m
 CONFIG_NFT_FIB_IPV6=m
+
+# Android netd per-network fwmark rules: needs IPv6 policy routing alongside IPv4
+CONFIG_IPV6_MULTIPLE_TABLES=y
+# CONFIG_IPV6_SUBTREES is not set
