@@ -647,6 +647,78 @@ fn install(app: App) {
     enqueue(app);
 }
 
+fn download_apk_once<F>(url: &str, via_local_proxy: bool, app: &App, path: &std::path::Path, on_prog: F) -> Option<()>
+where
+    F: Fn(u64, u64),
+{
+    let mut ab = ureq::AgentBuilder::new()
+        .try_proxy_from_env(false)
+        .timeout_connect(std::time::Duration::from_secs(12))
+        .timeout(std::time::Duration::from_secs(180));
+    if via_local_proxy {
+        if let Ok(px) = ureq::Proxy::new("http://127.0.0.1:7897") {
+            ab = ab.proxy(px);
+        }
+    }
+    let agent = ab.build();
+    let fail = || {
+        let _ = std::fs::remove_file(path);
+    };
+    let r = match agent.get(url).set("User-Agent", "CheipStore/1.0").call() {
+        Ok(r) => r,
+        Err(_) => {
+            fail();
+            return None;
+        }
+    };
+    let total = r.header("Content-Length").and_then(|v| v.parse::<u64>().ok()).unwrap_or(app.size.max(1));
+    let mut rd = r.into_reader();
+    let mut f = match std::fs::File::create(path) {
+        Ok(f) => f,
+        Err(_) => {
+            fail();
+            return None;
+        }
+    };
+    let mut buf = vec![0u8; 64 * 1024];
+    let mut got = 0u64;
+    let mut last = 0u64;
+    use sha2::Digest;
+    let mut h = sha2::Sha256::new();
+    loop {
+        match rd.read(&mut buf) {
+            Ok(0) => break,
+            Ok(n) => {
+                if f.write_all(&buf[..n]).is_err() {
+                    fail();
+                    return None;
+                }
+                h.update(&buf[..n]);
+                got += n as u64;
+                if got - last > 256 * 1024 {
+                    last = got;
+                    on_prog(got, total);
+                }
+            }
+            Err(_) => {
+                fail();
+                return None;
+            }
+        }
+    }
+    if f.flush().is_err() {
+        fail();
+        return None;
+    }
+    let hex: String = h.finalize().iter().map(|b| format!("{b:02x}")).collect();
+    if !app.sha256.is_empty() && hex != app.sha256.to_lowercase() {
+        fail();
+        return None;
+    }
+    on_prog(got, total);
+    Some(())
+}
+
 fn install_blocking(app: App) {
     #[cfg(feature = "native")]
     let _awake = crate::ctl_wl::AndroidWork::begin();
@@ -660,40 +732,34 @@ fn install_blocking(app: App) {
         note("Downloading…", Some(0.0));
         controller::toast_any(&format!("Downloading {name}"));
         let path = dir().join(format!("{id}.apk"));
-        let ok = (|| -> Option<()> {
-            let r = ureq::get(&app.apk).timeout(std::time::Duration::from_secs(600)).call().ok()?;
-            let total = r.header("Content-Length").and_then(|v| v.parse::<u64>().ok()).unwrap_or(app.size.max(1));
-            let mut rd = r.into_reader();
-            let mut f = std::fs::File::create(&path).ok()?;
-            let mut buf = vec![0u8; 64 * 1024];
-            let mut got = 0u64;
-            let mut last = 0u64;
-            use sha2::Digest;
-            let mut h = sha2::Sha256::new();
-            loop {
-                let n = rd.read(&mut buf).ok()?;
-                if n == 0 {
-                    break;
-                }
-                f.write_all(&buf[..n]).ok()?;
-                h.update(&buf[..n]);
-                got += n as u64;
-                if got - last > 256 * 1024 {
-                    last = got;
-                    let text = format!("Downloading {} of {}", size_text(got), size_text(total));
-                    let p = got as f32 / total as f32;
-                    // one line for the whole install: it went to the end and back (#396)
-                    set_busy(&id, Some((text.clone(), p * 0.7)));
-                    note(&text, Some(p * 0.7));
-                }
+        // Official f-droid.org can be unreachable when the proxy node stalls;
+        // try Tsinghua TUNA's exact F-Droid repo mirror first (SHA-256 below still
+        // guards every byte against tampering), then HTTP mirror and originals.
+        let mut candidates: Vec<(String, bool)> = Vec::new();
+        if let Some(rest) = app.apk.strip_prefix("https://f-droid.org/repo/") {
+            candidates.push((format!("https://mirrors.tuna.tsinghua.edu.cn/fdroid/repo/{rest}"), false));
+            candidates.push((format!("http://mirrors.tuna.tsinghua.edu.cn/fdroid/repo/{rest}"), false));
+            candidates.push((app.apk.clone(), false));
+            candidates.push((app.apk.clone(), true));
+        } else {
+            candidates.push((app.apk.clone(), false));
+            candidates.push((app.apk.clone(), true));
+        }
+        let mut ok: Option<()> = None;
+        for (url, via_local_proxy) in candidates {
+            let note_ref = &note;
+            let r = download_apk_once(&url, via_local_proxy, &app, &path, |got, total| {
+                let text = format!("Downloading {} of {}", size_text(got), size_text(total));
+                let p = (got as f32 / total.max(1) as f32).min(1.0);
+                set_busy(&id, Some((text.clone(), p * 0.7)));
+                note_ref(&text, Some(p * 0.7));
+            });
+            if r.is_some() {
+                ok = Some(());
+                break;
             }
-            let hex: String = h.finalize().iter().map(|b| format!("{b:02x}")).collect();
-            if !app.sha256.is_empty() && hex != app.sha256.to_lowercase() {
-                let _ = std::fs::remove_file(&path);
-                return None;
-            }
-            Some(())
-        })();
+        }
+        let ok = ok;
         if ok.is_none() {
             set_busy(&id, None);
             note("Download failed. Check the Wi-Fi and try again", None);
